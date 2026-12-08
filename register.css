@@ -1,0 +1,537 @@
+/**
+ * Project: Research Tracks Platform (منصة المسارات البحثية)
+ * File: register.css
+ * Role: Senior CSS Front-End Engineer Architecture Core
+ * Description: Production-ready architectural pure CSS style sheet providing modern,
+ *              responsive, RTL-compliant visuals for the registration lifecycle.
+ *              Maintains high design parity with login.css for architectural unity.
+ */
+
+/* ==========================================================================
+   1. DESIGN SYSTEM VARIABLES & ROOT CONFIGURATION
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --clr-bg-main: #ffffff;
+    --clr-bg-subtle: #f8fafc;
+    --clr-primary: #0f4c81; /* Core Classic Blue Theme from Header */
+    --clr-primary-light: #1d639f;
+    --clr-accent-purple: #6c5ce7; /* Elegant Purple Gradient Component */
+    --clr-accent-gradient: linear-gradient(135deg, #0f4c81 0%, #6c5ce7 100%);
+    --clr-text-main: #1e293b;
+    --clr-text-muted: #64748b;
+    --clr-border: #e2e8f0;
+    --clr-focus-glow: rgba(15, 76, 129, 0.15);
+    --clr-error: #ef4444;
+
+    /* Elevation Shadows */
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-card: 0 20px 25px -5px rgba(15, 76, 129, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Layout Properties */
+    --radius-card: 24px;
+    --radius-input: 12px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ==========================================================================
+   2. KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes inputGlow {
+    from { box-shadow: 0 0 0 0 var(--clr-focus-glow); }
+    to { box-shadow: 0 0 0 4px var(--clr-focus-glow); }
+}
+
+/* ==========================================================================
+   3. GLOBAL RESET & BASE RULES (RTL SPECIFIC)
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.auth-page-bg {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    direction: rtl;
+    text-align: right;
+    overflow-x: hidden;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ==========================================================================
+   4. SIMULATED DEVICE STATUS BAR
+   ========================================================================== */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 24px;
+    background-color: var(--clr-bg-main);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--clr-text-main);
+}
+
+.status-icons-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   5. HEADER & TOP NAVIGATION
+   ========================================================================== */
+.auth-header {
+    background-color: var(--clr-bg-main);
+    border-bottom: 1px solid var(--clr-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container.nav-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.btn-back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px; /* Large click area accessibility standard */
+    border-radius: 50%;
+    background-color: var(--clr-bg-subtle);
+    transition: var(--transition-bounce);
+}
+
+.btn-back-link:hover {
+    transform: scale(1.08) translateX(2px);
+    background-color: var(--clr-border);
+}
+
+.nav-back-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.auth-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.auth-logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--clr-primary);
+}
+
+.nav-spacer {
+    width: 44px; /* Equips balance matching the large back click layout */
+}
+
+/* ==========================================================================
+   6. MAIN LAYOUT & CENTRAL REGISTER CARD
+   ========================================================================== */
+.auth-main-layout {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    background-color: var(--clr-bg-subtle);
+}
+
+.auth-card-wrapper {
+    width: 100%;
+    max-width: 540px; /* Slightly wider to give clean presentation for dual columns */
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-card {
+    background-color: var(--clr-bg-main);
+    border-radius: var(--radius-card);
+    padding: 40px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(15, 76, 129, 0.04);
+    transition: var(--transition-smooth);
+}
+
+.auth-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 40px -10px rgba(15, 76, 129, 0.12);
+}
+
+/* Illustration Space */
+.auth-media-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.auth-illustration {
+    max-width: 160px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Typography Hierarchy */
+.auth-card-title-group {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-main-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--clr-primary);
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 15px;
+    color: var(--clr-text-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   7. CONTROLS, INPUT FIELDS & SELECTION ARCHITECTURE
+   ========================================================================== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+.input-with-icon, .input-action-wrapper, .select-action-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-input);
+    background-color: var(--clr-bg-main);
+    color: var(--clr-text-main);
+    outline: none;
+    transition: var(--transition-smooth);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-select {
+    padding-left: 40px; /* Space for custom custom-engineered custom drop arrow */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+/* Focus and Interactivity Glow Manifestation */
+.form-input:focus, .form-select:focus {
+    border-color: var(--clr-primary);
+    animation: inputGlow 0.3s forwards;
+}
+
+/* Interactive Action Elements Icons (Eye Toggle visibility placement rules) */
+.btn-input-action {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px; /* Accessibility consideration for touch points */
+}
+
+.eye-icon {
+    width: 20px;
+    height: 20px;
+    background-color: var(--clr-text-muted);
+    mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
+    -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
+    transition: var(--transition-smooth);
+}
+
+.btn-input-action:hover .eye-icon {
+    background-color: var(--clr-primary);
+}
+
+/* Error UI Feedback State */
+.form-input.input-error, .form-select.input-error {
+    border-color: var(--clr-error);
+}
+
+/* Context Agreement Control Policies Layout Row */
+.form-options-row {
+    display: flex;
+    align-items: flex-start;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.checkbox-control {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.form-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--clr-border);
+    accent-color: var(--clr-primary);
+    cursor: pointer;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.checkbox-label {
+    color: var(--clr-text-main);
+    line-height: 1.5;
+    user-select: none;
+}
+
+.auth-link {
+    color: var(--clr-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.auth-link:hover {
+    color: var(--clr-accent-purple);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   8. BUTTONS & UI INTERACTION ANIMATIONS
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: var(--radius-input);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Primary Submit Form State configuration */
+.btn-primary {
+    background: var(--clr-accent-gradient);
+    color: var(--clr-bg-main);
+    box-shadow: 0 4px 12px rgba(15, 76, 129, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 76, 129, 0.3);
+    opacity: 0.95;
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Redirection Navigation Rules */
+.btn-secondary {
+    background-color: var(--clr-bg-subtle);
+    color: var(--clr-primary);
+    border: 1px solid var(--clr-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--clr-border);
+    color: var(--clr-primary-light);
+    transform: translateY(-2px);
+}
+
+/* Structural Layout Semantic Dividers */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 12px 0;
+    color: var(--clr-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-divider::before, .auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.auth-divider:not(:empty)::before {
+    margin-left: 16px;
+}
+
+.auth-divider:not(:empty)::after {
+    margin-right: 16px;
+}
+
+.divider-content {
+    background-color: var(--clr-bg-main);
+    padding: 0 8px;
+}
+
+/* ==========================================================================
+   9. FOOTER LEGAL SECTIONS
+   ========================================================================== */
+.auth-footer {
+    background-color: var(--clr-bg-main);
+    border-top: 1px solid var(--clr-border);
+    padding: 24px;
+    margin-top: auto;
+}
+
+.footer-links-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-legal-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-link {
+    font-size: 14px;
+    color: var(--clr-text-muted);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.footer-link:hover {
+    color: var(--clr-primary);
+}
+
+.legal-separator {
+    color: var(--clr-border);
+    user-select: none;
+}
+
+.footer-copyright-text {
+    font-size: 13px;
+    color: var(--clr-text-muted);
+    text-align: center;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Tablet Optimization Grid Settings */
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 32px 24px;
+    }
+    
+    .auth-main-title {
+        font-size: 24px;
+    }
+}
+
+/* Mobile Layout Responsive Operations Blueprint */
+@media (max-width: 480px) {
+    .status-bar {
+        padding: 6px 16px;
+    }
+
+    .container.nav-wrapper {
+        padding: 12px 16px;
+    }
+
+    .auth-main-layout {
+        padding: 24px 16px;
+        align-items: flex-start; /* Avoid screen center crop constraints on low heights */
+    }
+
+    .auth-card {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .auth-illustration {
+        max-width: 130px;
+    }
+    
+    .footer-links-wrapper {
+        gap: 16px;
+    }
+}

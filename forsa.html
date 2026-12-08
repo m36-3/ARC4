@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المسارات البحثية | فرص وورش العمل الأكاديمية</title>
+  <!-- استيراد خط Cairo و IBM Plex Sans Arabic من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              teal: '#0F766E',
+              tealHover: '#115E59',
+              emerald: '#10B981',
+              surface: '#F1F5F9',
+              inner: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #F1F5F9;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* حركات البطاقات والظهور التدريجي */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .opportunity-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 118, 110, 0.06);
+      border-color: #CBD5E1;
+    }
+
+    /* حركة النافذة المنبثقة (Modal) */
+    .modal-backdrop {
+      transition: opacity 0.25s ease, backdrop-filter 0.25s ease;
+    }
+
+    .modal-dialog {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-hidden .modal-dialog {
+      transform: scale(0.95) translateY(12px);
+      opacity: 0;
+    }
+
+    .modal-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-visible .modal-dialog {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- =========================================================
+       1. الشريط العلوي الموحد (Top Global Navigation Bar)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[70px]">
+
+        <!-- الشعار ثنائي اللغة (يمين) -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0F172A] flex items-center justify-center text-white shadow-sm group-hover:bg-[#0F766E] transition-colors">
+            <!-- أيقونة الشعار (كتاب / مسار بحثي) -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <path d="M7 13l3-3 3 3 4-4" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">منصة المسارات البحثية</div>
+            <div class="text-[11px] text-slate-500 font-medium">Research Pathways Platform</div>
+          </div>
+        </a>
+
+        <!-- روابط التنقل الرئيسية (وسط) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full" aria-label="القائمة الرئيسية">
+          <a href="index.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>الرئيسية</span>
+          </a>
+          <a href="levels.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>خريطة التعلم</span>
+          </a>
+          <a href="forsa.html" class="nav-tab active h-full px-3.5 flex items-center gap-2 text-sm font-bold text-[#0F766E] border-b-[3px] border-[#0F766E] transition-all active" aria-current="page">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>فرص وورش العمل</span>
+          </a>
+          <a href="mgala.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>دليل النشر</span>
+          </a>
+          <a href="tools.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            <span>أدوات الباحث</span>
+          </a>
+        </nav>
+
+        <!-- أدوات المستخدم (يسار) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- زر البحث السريع -->
+          <button onclick="focusSearchInput()" title="بحث سريع" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- زر الإشعارات -->
+          <div class="relative" id="notifContainer">
+            <button onclick="toggleNotifications()" title="الإشعارات" class="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span id="notifBadge" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">2</span>
+            </button>
+            <!-- قائمة الإشعارات المنسدلة -->
+            <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 text-right">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                <span class="font-bold text-sm text-slate-900">الإشعارات</span>
+                <button onclick="markNotificationsRead()" class="text-xs text-[#0F766E] hover:underline font-semibold">تحديد الكل كمقروء</button>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+                  <p class="font-bold text-slate-800">ورشة جديدة متاحة للتسجيل</p>
+                  <p class="text-slate-600 mt-0.5">تم فتح باب التسجيل في ورشة "كتابة الأوراق البحثية باحترافية".</p>
+                  <span class="text-[10px] text-teal-700 font-semibold mt-1 block">منذ 15 دقيقة</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-slate-800">تذكير بموعد التقديم</p>
+                  <p class="text-slate-600 mt-0.5">ينتهي التقديم على "منهجية البحث العلمي والتحليل الإحصائي" قريباً.</p>
+                  <span class="text-[10px] text-slate-400 mt-1 block">منذ ساعتين</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الملف الشخصي -->
+          <div class="relative" id="profileContainer">
+            <button onclick="toggleProfileMenu()" class="flex items-center gap-2 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200">
+              <div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center overflow-hidden ring-2 ring-slate-200">
+                <span>م إ</span>
+              </div>
+              <span class="hidden sm:inline text-sm font-bold text-slate-800">مصطفى إبراهيم</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+            </button>
+
+            <!-- قائمة الحساب -->
+            <div id="profileDropdown" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 text-right">
+              <div class="px-3 py-2 border-b border-slate-100 mb-1">
+                <div class="font-bold text-sm text-slate-900">مصطفى إبراهيم</div>
+                <div class="text-xs text-slate-500">باحث أكاديمي • بغداد</div>
+              </div>
+              <button onclick="toggleSavedFilter()" class="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bookmark" class="w-4 h-4 text-[#0F766E]"></i>
+                  الفرص المحفوظة
+                </span>
+                <span id="savedCounterBadge" class="px-2 py-0.5 rounded-full bg-teal-100 text-[#0F766E] font-bold">0</span>
+              </button>
+              <button onclick="showToast('تم عرض سجل تسجيلاتك الأكاديمية')" class="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+                <i data-lucide="award" class="w-4 h-4 text-slate-500"></i>
+                شهاداتي وتسجيلاتي (<span id="registeredCounterText">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- زر القائمة للهاتف -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-xl">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الهاتف المنسدلة -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <a href="index.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">الرئيسية</a>
+        <a href="levels.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">خريطة التعلم</a>
+        <a href="forsa.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-bold text-[#0F766E] bg-teal-50/70" aria-current="page">فرص وورش العمل</a>
+        <a href="mgala.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">دليل النشر</a>
+        <a href="tools.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">أدوات الباحث</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       المحتوى الرئيسي للصفحة (Main Content)
+  ========================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 2. بطاقة العنوان والإحصائيات (Hero & KPI Summary Card) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-xs">
+      <div class="mb-5">
+        <h1 class="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">فرص وورش العمل الأكاديمية</h1>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+          اكتشف الفرص البحثية، الدورات التدريبية، والمؤتمرات المعتمدة لتطوير مسيرتك الأكاديمية.
+        </p>
+      </div>
+
+      <!-- شريط الإحصائيات الرباعي -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- إجمالي الفرص -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3 hover:border-slate-300 transition-colors">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 shadow-2xs">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            إجمالي الفرص: <span class="text-slate-950 font-extrabold">120</span>
+          </div>
+        </div>
+
+        <!-- متاحة للتسجيل -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3 hover:border-teal-200 transition-colors">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-[#0F766E] shrink-0">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            متاحة للتسجيل: <span class="text-[#0F766E] font-extrabold">78</span>
+          </div>
+        </div>
+
+        <!-- ورش ودورات -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3 hover:border-slate-300 transition-colors">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 shadow-2xs">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            ورش ودورات: <span class="text-slate-950 font-extrabold">45</span>
+          </div>
+        </div>
+
+        <!-- تنتهي قريباً -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3 hover:border-red-200 transition-colors">
+          <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-200/70 flex items-center justify-center text-red-600 shrink-0">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            تنتهي قريباً: <span class="text-red-600 font-extrabold">12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شريط البحث والفلاتر التفاعلية (Search & Filter Bar) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-3">
+        <!-- حقل البحث وزر البحث -->
+        <div class="flex flex-1 gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="applyFilters()"
+              placeholder="ابحث بعنوان الورشة، الجهة المنظمة، أو التخصص..."
+              class="w-full h-11 pr-10 pl-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 transition-all"
+            />
+          </div>
+          <button
+            onclick="applyFilters()"
+            class="h-11 px-6 rounded-xl bg-[#0F766E] hover:bg-[#115E59] active:scale-[0.98] text-white text-sm font-bold transition-all shadow-2xs shrink-0"
+          >
+            بحث
+          </button>
+        </div>
+
+        <!-- القوائم المنسدلة للفلترة -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filterType" onchange="applyFilters()" aria-label="نوع الفرصة" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">نوع الفرصة: الكل</option>
+            <option value="ورشة عمل">ورشة عمل</option>
+            <option value="دورة تدريبية">دورة تدريبية</option>
+            <option value="مؤتمر">مؤتمر</option>
+          </select>
+
+          <select id="filterMode" onchange="applyFilters()" aria-label="طريقة الحضور" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">طريقة الحضور: الكل</option>
+            <option value="حضوري">حضوري</option>
+            <option value="افتراضي">افتراضي</option>
+            <option value="حضوري / افتراضي">حضوري / افتراضي</option>
+          </select>
+
+          <select id="filterFee" onchange="applyFilters()" aria-label="الرسوم" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">الرسوم (مجاني/مدفوع)</option>
+            <option value="مجاني">مجاني</option>
+            <option value="مدفوع">مدفوع</option>
+          </select>
+
+          <select id="filterCert" onchange="applyFilters()" aria-label="الشهادة" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">الشهادة: الكل</option>
+            <option value="متوفرة">شهادة متوفرة</option>
+          </select>
+
+          <!-- زر إعادة ضبط الفلاتر (يظهر عند التصفية) -->
+          <button
+            id="resetFiltersBtn"
+            onclick="resetFilters()"
+            class="hidden h-11 px-3.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>مسح الفلاتر</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. شبكة الفرص المتاحة حالياً (Opportunities Grid) -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">الفرص المتاحة حالياً</h2>
+          <p id="resultsCountText" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">6 فرص متاحة للتسجيل</p>
+        </div>
+
+        <!-- أزرار تبديل سريعة بين الكل والمحفوظة -->
+        <div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200">
+          <button id="tabAllOpps" onclick="setSavedOnlyMode(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white transition-all">
+            جميع الفرص
+          </button>
+          <button id="tabSavedOpps" onclick="setSavedOnlyMode(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+            <span>المحفوظة</span>
+            <span id="inlineSavedCount" class="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- حاوية البطاقات (3 أعمدة) -->
+      <div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- يتم توليد البطاقات ديناميكياً بواسطة JavaScript -->
+      </div>
+
+      <!-- حالة عدم وجود نتائج -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">لا توجد فرص مطابقة لخيارات البحث الحالية</h3>
+        <p class="text-sm text-slate-500 mt-1">جرّب تعديل كلمات البحث أو إعادة ضبط الفلاتر لعرض جميع الفرص المتاحة.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors">
+          عرض جميع الفرص
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. شريط إرشادات التقديم (Bottom Guidance Strip) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <i data-lucide="info" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">إرشادات التقديم على الفرص</h3>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0F766E] flex items-center justify-center text-[10px]">✓</span>
+            <span>التحقق من الجهة المنظمة</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0F766E] flex items-center justify-center text-[10px]">✓</span>
+            <span>مراجعة شروط المشاركة</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0F766E] flex items-center justify-center text-[10px]">✓</span>
+            <span>الالتزام بآخر موعد للتقديم</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0F766E] flex items-center justify-center text-[10px]">✓</span>
+            <span>التأكد من اعتماد الشهادة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       تذييل بسيط للمنصة
+  ========================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold">© 2026 منصة المسارات البحثية (Research Pathways Platform) — جميع الحقوق محفوظة.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" onclick="showToast('سياسة الخصوصية وشروط الاستخدام'); return false;" class="hover:text-slate-800">شروط الاستخدام</a>
+        <a href="#" onclick="showToast('تواصل مع فريق الدعم الأكاديمي'); return false;" class="hover:text-slate-800">الدعم الفني</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       6. النافذة المنبثقة لتفاصيل الفرصة (Interactive Modal - Image 2)
+  ========================================================== -->
+  <div
+    id="opportunityModal"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    onclick="handleBackdropClick(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-dialog bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-auto">
+
+      <!-- الشريط العلوي للنافذة (العودة + زر الإغلاق) -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-slate-100 bg-white">
+        <button
+          onclick="closeModal()"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F766E] hover:text-[#115E59] transition-colors"
+        >
+          <span>العودة إلى الفرص</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+
+        <button
+          onclick="closeModal()"
+          aria-label="إغلاق النافذة"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- جسم النافذة القابل للتمرير -->
+      <div class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-5">
+
+        <!-- رأس تفاصيل الفرصة (العنوان والشارات يمين + الرسم/الصورة يسار) -->
+        <div class="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-2.5 flex-1">
+            <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              كتابة الأوراق البحثية باحترافية
+            </h2>
+
+            <!-- الشارات -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#0F766E] border border-emerald-200/70 text-xs font-bold">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                <span>متاحة للتسجيل</span>
+              </span>
+              <span id="modalTypeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200/70 text-xs font-bold">
+                ورشة عمل
+              </span>
+            </div>
+
+            <!-- الجهة المنظمة -->
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 pt-0.5">
+              <i data-lucide="landmark" class="w-4 h-4 text-slate-400"></i>
+              <span id="modalOrganizer">مركز البحث العلمي</span>
+            </div>
+          </div>
+
+          <!-- بطاقة الصورة التوضيحية للفرصة -->
+          <div id="modalBannerGraphic" class="w-full sm:w-52 h-28 rounded-xl overflow-hidden border border-slate-200 shrink-0 shadow-2xs">
+            <!-- يتم حقن الرسم التوضيحي هنا -->
+          </div>
+        </div>
+
+        <!-- شبكة المعلومات السريعة (3x2 مطابق للصورة الثانية) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <!-- 1. آخر موعد للتقديم -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">آخر موعد للتقديم:</div>
+              <div id="modalDeadline" class="text-xs sm:text-sm font-extrabold text-red-600 mt-0.5">25 ديسمبر 2026</div>
+            </div>
+          </div>
+
+          <!-- 2. تاريخ إقامة الفعالية -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">تاريخ إقامة الفعالية:</div>
+              <div id="modalEventDate" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">28 - 30 ديسمبر 2026</div>
+            </div>
+          </div>
+
+          <!-- 3. طريقة الحضور -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-teal-50 text-[#0F766E] flex items-center justify-center shrink-0">
+              <i data-lucide="monitor" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">طريقة الحضور:</div>
+              <div id="modalAttendance" class="text-xs sm:text-sm font-bold text-[#0F766E] mt-0.5">حضوري / افتراضي (مدمج)</div>
+            </div>
+          </div>
+
+          <!-- 4. المكان -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">المكان:</div>
+              <div id="modalLocation" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">قاعة المؤتمرات الكبرى</div>
+            </div>
+          </div>
+
+          <!-- 5. الرسوم -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-teal-50 text-[#0F766E] flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">الرسوم:</div>
+              <div id="modalFee" class="text-xs sm:text-sm font-bold text-[#0F766E] mt-0.5">مجاني</div>
+            </div>
+          </div>
+
+          <!-- 6. الشهادة -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-[#0F766E] flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">الشهادة:</div>
+              <div id="modalCertificate" class="text-xs sm:text-sm font-bold text-[#0F766E] mt-0.5">متوفرة (معتمدة)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- شبكة المحتوى النصي (2x2 مطابق للصورة الثانية) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- نبذة عن الفرصة -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2">
+              <i data-lucide="info" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>نبذة عن الفرصة</span>
+            </div>
+            <p id="modalDescription" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+              ورشة عمل متكاملة تهدف إلى تزويد الباحثين بالمهارات الأساسية لكتابة ونشر الأوراق العلمية الرصينة، تغطي هيكلة البحث، الصياغة الأكاديمية، إدارة المراجع، وتجنب الانتحال العلمي.
+            </p>
+          </div>
+
+          <!-- أهداف المشاركة -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2">
+              <i data-lucide="target" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>أهداف المشاركة</span>
+            </div>
+            <ul id="modalGoals" class="space-y-1.5 text-xs sm:text-[13px] text-slate-600">
+              <!-- يتم حقن الأهداف ديناميكياً -->
+            </ul>
+          </div>
+
+          <!-- شروط المشاركة -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2">
+              <i data-lucide="file-check-2" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>شروط المشاركة</span>
+            </div>
+            <ul id="modalConditions" class="space-y-1.5 text-xs sm:text-[13px] text-slate-600">
+              <!-- يتم حقن الشروط ديناميكياً -->
+            </ul>
+          </div>
+
+          <!-- متطلبات التسجيل -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+            <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>متطلبات التسجيل</span>
+            </div>
+            <ul id="modalRequirements" class="space-y-1.5 text-xs sm:text-[13px] text-slate-600">
+              <!-- يتم حقن المتطلبات ديناميكياً -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- نموذج تأكيد التسجيل التفاعلي (يظهر عند النقر على زر التسجيل في الفرصة) -->
+        <div id="registrationFormBox" class="hidden bg-teal-50/70 border border-teal-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>تأكيد بيانات التسجيل السريع</span>
+            </h4>
+            <button onclick="hideRegistrationForm()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">إلغاء</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل (كما سيظهر في الشهادة)</label>
+              <input id="regNameInput" type="text" value="مصطفى إبراهيم" class="w-full h-10 px-3 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0F766E]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني الأكاديمي</label>
+              <input id="regEmailInput" type="email" value="mustafa.ibrahim@research-path.edu" class="w-full h-10 px-3 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#0F766E]" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="submitRegistration()" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-xs transition-all">
+              تأكيد وإرسال طلب التسجيل
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- شريط الإجراءات السفلي للنافذة (مطابق للصورة الثانية) -->
+      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <!-- زر التسجيل الأساسي (يمين) -->
+        <button
+          id="modalRegisterBtn"
+          onclick="toggleRegistrationForm()"
+          class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] active:scale-[0.99] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
+        >
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>التسجيل في الفرصة</span>
+        </button>
+
+        <!-- أزرار المشاركة والحفظ (يسار) -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <button
+            onclick="shareCurrentOpportunity()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="share-2" class="w-4 h-4 text-slate-500"></i>
+            <span>مشاركة الفرصة</span>
+          </button>
+
+          <button
+            id="modalSaveBtn"
+            onclick="toggleSaveCurrentModal()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+          >
+            <i data-lucide="bookmark" class="w-4 h-4 text-slate-500"></i>
+            <span>حفظ الفرصة</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       إشعار منبثق للتغذية الراجعة (Toast Notification)
+  ========================================================== -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm"
+  >
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-4 h-4"></i>
+    </span>
+    <span id="toastMessage">تم تنفيذ العملية بنجاح</span>
+  </div>
+
+  <!-- =========================================================
+       البرمجة التفاعلية والبيانات (JavaScript)
+  ========================================================== -->
+  <script>
+    // بيانات الفرص الأكاديمية (تتضمن الفرص الثلاث من الصورة + 3 فرص إضافية غنية بالتفاصيل)
+    const opportunitiesData = [
+      {
+        id: 1,
+        title: "كتابة الأوراق البحثية باحترافية",
+        organizer: "مركز البحث العلمي",
+        type: "ورشة عمل",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2026-12-26",
+        deadlineFull: "25 ديسمبر 2026",
+        eventDate: "28 - 30 ديسمبر 2026",
+        attendanceShort: "حضوري / افتراضي",
+        attendanceFull: "حضوري / افتراضي (مدمج)",
+        location: "قاعة المؤتمرات الكبرى",
+        fee: "مجاني",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (معتمدة)",
+        bannerType: "academic-writing",
+        description: "ورشة عمل متكاملة تهدف إلى تزويد الباحثين بالمهارات الأساسية لكتابة ونشر الأوراق العلمية الرصينة، تغطي هيكلة البحث، الصياغة الأكاديمية، إدارة المراجع، وتجنب الانتحال العلمي.",
+        goals: [
+          "إتقان كتابة أجزاء الورقة البحثية وفق المعايير الدولية",
+          "فهم آليات اختيار المجلات العلمية المناسبة",
+          "تطوير مهارات الاقتباس والتوثيق المرجعي"
+        ],
+        conditions: [
+          "أن يكون المتقدم طالباً أو باحثاً أكاديمياً",
+          "الالتزام بحضور كافة جلسات الورشة"
+        ],
+        requirements: [
+          "إنشاء حساب على المنصة والتسجيل في الفرصة"
+        ]
+      },
+      {
+        id: 2,
+        title: "منهجية البحث العلمي والتحليل الإحصائي",
+        organizer: "المجمع العلمي العراقي",
+        type: "دورة تدريبية",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2026-12-28",
+        deadlineFull: "28 ديسمبر 2026",
+        eventDate: "2 - 5 يناير 2027",
+        attendanceShort: "افتراضي",
+        attendanceFull: "افتراضي (عبر الإنترنت)",
+        location: "منصة التعليم التفاعلي",
+        fee: "مجاني",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (معتمدة)",
+        bannerType: "statistics-lab",
+        description: "دورة تدريبية تطبيقية تركز على تصميم الدراسات البحثية، اختيار العينات، واستخدام الأدوات الإحصائية الحديثة لتحليل البيانات الطبية والعلمية وتفسير النتائج بدقة.",
+        goals: [
+          "تصميم منهجية بحثية متكاملة خالية من التحيز",
+          "تطبيق الاختبارات الإحصائية الأساسية والمتقدمة عملياً",
+          "قراءة وتفسير الجداول والنتائج الإحصائية في الأبحاث"
+        ],
+        conditions: [
+          "توفر حاسوب شخصي لتطبيق التمارين العملية",
+          "اجتياز التقييم التطبيقي في ختام الدورة"
+        ],
+        requirements: [
+          "إنشاء حساب على المنصة والتسجيل في الفرصة",
+          "تأكيد البريد الإلكتروني الأكاديمي"
+        ]
+      },
+      {
+        id: 3,
+        title: "المؤتمر الطلابي للابتكار والبحث الطبي",
+        organizer: "الجامعة التقنية الوسطى",
+        type: "مؤتمر",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2027-01-10",
+        deadlineFull: "10 يناير 2027",
+        eventDate: "15 - 16 يناير 2027",
+        attendanceShort: "حضوري",
+        attendanceFull: "حضوري",
+        location: "قاعة المؤتمرات المركزية - بغداد",
+        fee: "مجاني",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (حضور / مشاركة)",
+        bannerType: "conference-hall",
+        description: "ملتقى علمي يجمع طلبة الدراسات الأولية والعليا لعرض ملصقاتهم البحثية ومشاريعهم الابتكارية في المجالات الطبية والصحية أمام لجان تحكيم أكاديمية متخصصة.",
+        goals: [
+          "تعزيز ثقافة البحث العلمي والابتكار بين الطلبة",
+          "تبادل الخبرات البحثية وبناء شبكات تعاون أكاديمي",
+          "تكريم أفضل الملصقات والأوراق البحثية الطلابية"
+        ],
+        conditions: [
+          "أن يكون المشارك طالباً جامعياً أو في الدراسات العليا",
+          "إرسال ملخص البحث قبل الموعد النهائي للراغبين بالعرض"
+        ],
+        requirements: [
+          "التسجيل المسبق عبر المنصة لتأكيد المقعد"
+        ]
+      },
+      {
+        id: 4,
+        title: "أساسيات الذكاء الاصطناعي في التشخيص الطبي",
+        organizer: "مختبر البيانات الطبية المتقدمة",
+        type: "دورة تدريبية",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2027-01-14",
+        deadlineFull: "14 يناير 2027",
+        eventDate: "18 - 22 يناير 2027",
+        attendanceShort: "افتراضي",
+        attendanceFull: "افتراضي (مباشر)",
+        location: "الفصول الافتراضية للمنصة",
+        fee: "مدفوع",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (معتمدة)",
+        bannerType: "ai-medical",
+        description: "برنامج تدريبي مكثف يستعرض تطبيقات تعلم الآلة وتحليل الصور الطبية في دعم القرار السريري، مع دراسات حالة واقعية وأخلاقيات استخدام الذكاء الاصطناعي في الطب.",
+        goals: [
+          "فهم مفاهيم التعلم العميق في تحليل الصور الطبية",
+          "تقييم أداء النماذج الذكية وموثوقيتها السريرية",
+          "إعداد مشروع بحثي مصغر باستخدام بيانات طبية مفتوحة"
+        ],
+        conditions: [
+          "معرفة أساسية بمفاهيم البحث العلمي أو البرمجة",
+          "إكمال 80% من ساعات التدريب المباشر"
+        ],
+        requirements: [
+          "التسجيل في الفرصة وإتمام إجراءات الاشتراك"
+        ]
+      },
+      {
+        id: 5,
+        title: "مهارات النشر في المجلات العالمية المفهرسة",
+        organizer: "أكاديمية الباحث العربي",
+        type: "ورشة عمل",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2027-01-20",
+        deadlineFull: "20 يناير 2027",
+        eventDate: "25 يناير 2027",
+        attendanceShort: "حضوري / افتراضي",
+        attendanceFull: "حضوري / افتراضي (مدمج)",
+        location: "قاعة الندوات العلمية",
+        fee: "مجاني",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (معتمدة)",
+        bannerType: "publishing-guide",
+        description: "ورشة عملية ترشد الباحثين خطوة بخطوة حول كيفية فحص المجلات في قواعد Scopus و PubMed، صياغة خطاب التقديم للمحرر، والرد الاحترافي على ملاحظات المحكمين.",
+        goals: [
+          "تجنب المجلات الوهمية والمفترسة بفاعلية",
+          "كتابة رد منهجي ومقنع على تقارير التحكيم",
+          "فهم سياسات الوصول المفتوح ورسوم النشر (APC)"
+        ],
+        conditions: [
+          "امتلاك مسودة بحثية أو اهتمام بالنشر الدولي",
+          "الحضور الفعلي أو الإلكتروني طوال مدة الورشة"
+        ],
+        requirements: [
+          "إنشاء حساب على المنصة والتسجيل في الفرصة"
+        ]
+      },
+      {
+        id: 6,
+        title: "كتابة مقترحات المشاريع والمنح البحثية",
+        organizer: "مركز التطوير الأكاديمي",
+        type: "ورشة عمل",
+        status: "متاحة للتسجيل",
+        deadlineShort: "2027-01-25",
+        deadlineFull: "25 يناير 2027",
+        eventDate: "1 - 3 فبراير 2027",
+        attendanceShort: "حضوري",
+        attendanceFull: "حضوري",
+        location: "مركز التدريب الأكاديمي",
+        fee: "مجاني",
+        certificateShort: "شهادة متوفرة",
+        certificateFull: "متوفرة (معتمدة)",
+        bannerType: "grant-writing",
+        description: "ورشة تفاعلية لتدريب أعضاء الهيئة التدريسية وطلبة الدراسات العليا على صياغة مقترحات بحثية تنافسية قابلة للتمويل وتحديد الجدول الزمني والميزانية بدقة.",
+        goals: [
+          "صياغة مشكلة البحث وأهميته بأسلوب مقنع للجهات المانحة",
+          "بناء خطة عمل وجدول زمني واقعي للمشروع البحثي",
+          "تجنب الأخطاء الشائعة التي تؤدي لرفض المقترحات"
+        ],
+        conditions: [
+          "أن يكون المتقدم باحثاً أو طالب دراسات عليا",
+          "الالتزام بالعمل ضمن مجموعات تطبيقية أثناء الورشة"
+        ],
+        requirements: [
+          "التسجيل المسبق عبر بوابة الفرص في المنصة"
+        ]
+      }
+    ];
+
+    // حالة التطبيق (State)
+    let savedIds = new Set();
+    let registeredIds = new Set();
+    let savedOnlyMode = false;
+    let currentModalId = null;
+
+    // توليد الرسوم التوضيحية للبطاقات (SVG مخصص مطابق لجمالية الصورة الأولى)
+    function getBannerArtwork(type) {
+      if (type === "academic-writing") {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-[#0F5156] via-[#136F74] to-[#E2ECE9] relative overflow-hidden flex items-center justify-between px-5 select-none">
+            <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-teal-300/20"></div>
+            <div class="absolute right-24 -top-6 w-20 h-20 rounded-full bg-amber-200/25"></div>
+            <!-- أوراق بحثية وقلم -->
+            <div class="relative z-10 flex items-center">
+              <div class="w-16 h-20 bg-slate-100 rounded-md shadow-md border border-slate-200 -rotate-6 p-2 flex flex-col gap-1.5">
+                <div class="w-8 h-1.5 bg-slate-300 rounded"></div>
+                <div class="w-11 h-1 bg-slate-300 rounded"></div>
+                <div class="w-10 h-1 bg-slate-300 rounded"></div>
+                <div class="w-12 h-1 bg-slate-300 rounded"></div>
+              </div>
+              <div class="w-16 h-20 bg-white rounded-md shadow-lg border border-slate-200 -mr-10 rotate-3 p-2 flex flex-col gap-1.5 relative">
+                <div class="w-9 h-1.5 bg-teal-600/70 rounded"></div>
+                <div class="w-11 h-1 bg-slate-300 rounded"></div>
+                <div class="w-10 h-1 bg-slate-300 rounded"></div>
+                <div class="w-12 h-1 bg-slate-300 rounded"></div>
+                <div class="w-8 h-1 bg-slate-300 rounded"></div>
+                <!-- قلم -->
+                <div class="absolute -left-3 bottom-2 w-12 h-2 bg-slate-800 rounded-full -rotate-45 flex items-center">
+                  <div class="w-2.5 h-2 bg-amber-400 rounded-l-full"></div>
+                </div>
+              </div>
+            </div>
+            <!-- نص Academic Writing -->
+            <div class="relative z-10 text-left pl-1">
+              <div class="text-slate-900 font-extrabold text-base sm:text-lg leading-tight tracking-tight">Academic</div>
+              <div class="text-slate-800 font-extrabold text-base sm:text-lg leading-tight tracking-tight">Writing</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === "statistics-lab") {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-slate-200 via-sky-100 to-teal-50 relative overflow-hidden flex items-center justify-center px-5 select-none">
+            <div class="absolute right-4 bottom-2 w-24 h-24 rounded-full bg-sky-300/20"></div>
+            <div class="relative z-10 flex items-center gap-4">
+              <div class="w-24 h-16 bg-white rounded-lg shadow-sm border border-slate-200 p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                  <span class="text-[9px] font-bold text-slate-400">SPSS / R</span>
+                </div>
+                <div class="flex items-end gap-1.5 h-8 pt-1">
+                  <div class="w-3 h-4 bg-sky-300 rounded-t"></div>
+                  <div class="w-3 h-7 bg-teal-600 rounded-t"></div>
+                  <div class="w-3 h-5 bg-sky-400 rounded-t"></div>
+                  <div class="w-3 h-8 bg-slate-800 rounded-t"></div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-extrabold text-slate-800">Research & Data</div>
+                <div class="text-[11px] font-semibold text-teal-700 mt-0.5">Statistical Analysis</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === "conference-hall") {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-slate-800 via-slate-700 to-teal-900 relative overflow-hidden flex items-center justify-between px-5 text-white select-none">
+            <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/5"></div>
+            <div class="relative z-10 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold tracking-wide">MEDICAL SYMPOSIUM</span>
+              <div class="text-sm font-extrabold text-white">المؤتمر العلمي السنوي</div>
+              <div class="text-[11px] text-slate-300">عروض بحثية • ملصقات علمية</div>
+            </div>
+            <div class="relative z-10 w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+              <i data-lucide="presentation" class="w-6 h-6 text-teal-300"></i>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === "ai-medical") {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900 relative overflow-hidden flex items-center justify-between px-5 text-white select-none">
+            <div class="relative z-10 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px] font-bold">AI IN HEALTHCARE</span>
+              <div class="text-sm font-extrabold">الذكاء الاصطناعي الطبي</div>
+              <div class="text-[11px] text-slate-300">تحليل الصور والبيانات السريرية</div>
+            </div>
+            <div class="relative z-10 w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-6 h-6 text-teal-300"></i>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === "publishing-guide") {
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-teal-50 via-emerald-50 to-slate-100 relative overflow-hidden flex items-center justify-between px-5 select-none">
+            <div class="relative z-10 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-teal-600/10 text-[#0F766E] text-[10px] font-bold">SCOPUS & PUBMED</span>
+              <div class="text-sm font-extrabold text-slate-900">النشر العلمي الدولي</div>
+              <div class="text-[11px] text-slate-600">اختيار المجلة والرد على المحكمين</div>
+            </div>
+            <div class="relative z-10 w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-[#0F766E]">
+              <i data-lucide="book-marked" class="w-6 h-6"></i>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-slate-100 via-amber-50/70 to-teal-50 relative overflow-hidden flex items-center justify-between px-5 select-none">
+          <div class="relative z-10 space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">RESEARCH GRANTS</span>
+            <div class="text-sm font-extrabold text-slate-900">المقترحات البحثية</div>
+            <div class="text-[11px] text-slate-600">التخطيط الأكاديمي والتمويل البحثي</div>
+          </div>
+          <div class="relative z-10 w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-2xs flex items-center justify-center text-slate-800">
+            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+          </div>
+        </div>
+      `;
+    }
+
+    // عرض البطاقات في الشبكة
+    function renderOpportunities(list) {
+      const grid = document.getElementById("opportunitiesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCountText = document.getElementById("resultsCountText");
+
+      resultsCountText.textContent = `${list.length} ${list.length === 1 ? "فرصة متاحة" : list.length <= 10 ? "فرص متاحة" : "فرصة متاحة"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map((item, idx) => {
+        const isSaved = savedIds.has(item.id);
+        const isRegistered = registeredIds.has(item.id);
+
+        return `
+          <article
+            style="animation-delay: ${idx * 60}ms"
+            class="animate-card opportunity-card bg-white rounded-2xl border border-slate-200/95 overflow-hidden flex flex-col justify-between shadow-2xs"
+          >
+            <div>
+              <!-- صورة البطاقة العلوية مع الشارات -->
+              <div onclick="openModal(${item.id})" class="relative h-36 w-full cursor-pointer border-b border-slate-100">
+                ${getBannerArtwork(item.bannerType)}
+                <!-- الشارات فوق الصورة (أعلى اليمين) -->
+                <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-[#0F766E] text-white text-[11px] font-bold shadow-xs">
+                    ${item.status}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/95 text-slate-800 border border-slate-200/80 text-[11px] font-bold shadow-xs">
+                    ${item.type}
+                  </span>
+                </div>
+              </div>
+
+              <!-- محتوى البطاقة -->
+              <div class="p-4 sm:p-5 space-y-3">
+                <div>
+                  <h3
+                    onclick="openModal(${item.id})"
+                    class="text-base sm:text-[17px] font-extrabold text-slate-900 hover:text-[#0F766E] transition-colors cursor-pointer line-clamp-1"
+                  >
+                    ${item.title}
+                  </h3>
+                  <p class="text-xs font-semibold text-slate-500 mt-1">${item.organizer}</p>
+                </div>
+
+                <!-- شريط البيانات المصغر -->
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-slate-100 text-[11px] font-bold">
+                  <span class="inline-flex items-center gap-1 text-red-600">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                    <span>آخر موعد: ${item.deadlineShort}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-slate-600">
+                    <i data-lucide="monitor" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>${item.attendanceShort}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 ${item.fee === 'مجاني' ? 'text-[#0F766E]' : 'text-amber-700'}">
+                    <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+                    <span>${item.fee}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- أزرار الإجراءات السفلية (التسجيل + حفظ) -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2.5">
+              <button
+                onclick="openModal(${item.id})"
+                class="flex-1 h-10 px-4 rounded-xl ${
+                  isRegistered
+                    ? "bg-emerald-50 text-[#0F766E] border border-emerald-200 hover:bg-emerald-100"
+                    : "bg-[#0F766E] hover:bg-[#115E59] text-white"
+                } text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 shadow-2xs"
+              >
+                ${
+                  isRegistered
+                    ? `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>مسجّل مسبقاً</span>`
+                    : `<span>التسجيل في الفرصة</span>`
+                }
+              </button>
+
+              <button
+                onclick="toggleSaveOpportunity(${item.id}, event)"
+                aria-label="حفظ الفرصة"
+                class="h-10 px-3.5 rounded-xl border ${
+                  isSaved
+                    ? "bg-teal-50 border-teal-300 text-[#0F766E]"
+                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                } text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-colors shrink-0"
+              >
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? "fill-[#0F766E] text-[#0F766E]" : ""}"></i>
+                <span>${isSaved ? "محفوظة" : "حفظ"}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // تطبيق البحث والفلاتر
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const typeVal = document.getElementById("filterType").value;
+      const modeVal = document.getElementById("filterMode").value;
+      const feeVal = document.getElementById("filterFee").value;
+      const certVal = document.getElementById("filterCert").value;
+
+      const hasActiveFilters = query !== "" || typeVal !== "all" || modeVal !== "all" || feeVal !== "all" || certVal !== "all" || savedOnlyMode;
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      if (hasActiveFilters) {
+        resetBtn.classList.remove("hidden");
+        resetBtn.classList.add("inline-flex");
+      } else {
+        resetBtn.classList.add("hidden");
+        resetBtn.classList.remove("inline-flex");
+      }
+
+      const filtered = opportunitiesData.filter(item => {
+        if (savedOnlyMode && !savedIds.has(item.id)) return false;
+        if (query && !(item.title.toLowerCase().includes(query) || item.organizer.toLowerCase().includes(query) || item.description.toLowerCase().includes(query))) return false;
+        if (typeVal !== "all" && item.type !== typeVal) return false;
+        if (modeVal !== "all" && item.attendanceShort !== modeVal) return false;
+        if (feeVal !== "all" && item.fee !== feeVal) return false;
+        if (certVal !== "all" && !item.certificateShort.includes(certVal)) return false;
+        return true;
+      });
+
+      renderOpportunities(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterType").value = "all";
+      document.getElementById("filterMode").value = "all";
+      document.getElementById("filterFee").value = "all";
+      document.getElementById("filterCert").value = "all";
+      setSavedOnlyMode(false);
+    }
+
+    function setSavedOnlyMode(isSavedOnly) {
+      savedOnlyMode = isSavedOnly;
+      const tabAll = document.getElementById("tabAllOpps");
+      const tabSaved = document.getElementById("tabSavedOpps");
+
+      if (savedOnlyMode) {
+        tabSaved.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white transition-all flex items-center gap-1.5";
+        tabAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all";
+      } else {
+        tabAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white transition-all";
+        tabSaved.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5";
+      }
+      applyFilters();
+    }
+
+    function toggleSavedFilter() {
+      document.getElementById("profileDropdown").classList.add("hidden");
+      setSavedOnlyMode(!savedOnlyMode);
+    }
+
+    // حفظ / إلغاء حفظ فرصة
+    function toggleSaveOpportunity(id, event) {
+      if (event) event.stopPropagation();
+
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast("تمت إزالة الفرصة من المحفوظات");
+      } else {
+        savedIds.add(id);
+        showToast("تم حفظ الفرصة في قائمتك بنجاح");
+      }
+
+      updateSavedCounters();
+      applyFilters();
+
+      if (currentModalId === id) {
+        updateModalSaveButton(id);
+      }
+    }
+
+    function updateSavedCounters() {
+      document.getElementById("savedCounterBadge").textContent = savedIds.size;
+      document.getElementById("inlineSavedCount").textContent = savedIds.size;
+    }
+
+    // فتح النافذة المنبثقة (Modal)
+    function openModal(id) {
+      const item = opportunitiesData.find(o => o.id === id);
+      if (!item) return;
+
+      currentModalId = id;
+      hideRegistrationForm();
+
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalTypeBadge").textContent = item.type;
+      document.getElementById("modalOrganizer").textContent = item.organizer;
+      document.getElementById("modalBannerGraphic").innerHTML = getBannerArtwork(item.bannerType);
+
+      document.getElementById("modalDeadline").textContent = item.deadlineFull;
+      document.getElementById("modalEventDate").textContent = item.eventDate;
+      document.getElementById("modalAttendance").textContent = item.attendanceFull;
+      document.getElementById("modalLocation").textContent = item.location;
+      document.getElementById("modalFee").textContent = item.fee;
+      document.getElementById("modalCertificate").textContent = item.certificateFull;
+
+      document.getElementById("modalDescription").textContent = item.description;
+
+      document.getElementById("modalGoals").innerHTML = item.goals.map(g => `
+        <li class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-emerald-100 text-[#0F766E] flex items-center justify-center text-[10px] shrink-0 mt-0.5">✓</span>
+          <span>${g}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modalConditions").innerHTML = item.conditions.map(c => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+          <span>${c}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("modalRequirements").innerHTML = item.requirements.map(r => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+          <span>${r}</span>
+        </li>
+      `).join("");
+
+      updateModalSaveButton(id);
+      updateModalRegisterButton(id);
+
+      const modal = document.getElementById("opportunityModal");
+      modal.classList.remove("modal-hidden");
+      modal.classList.add("modal-visible");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("opportunityModal");
+      modal.classList.remove("modal-visible");
+      modal.classList.add("modal-hidden");
+      document.body.style.overflow = "";
+      currentModalId = null;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "opportunityModal") {
+        closeModal();
+      }
+    }
+
+    function updateModalSaveButton(id) {
+      const btn = document.getElementById("modalSaveBtn");
+      const isSaved = savedIds.has(id);
+      if (isSaved) {
+        btn.className = "flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors";
+        btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 fill-[#0F766E] text-[#0F766E]"></i><span>محفوظة</span>`;
+      } else {
+        btn.className = "flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors";
+        btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 text-slate-500"></i><span>حفظ الفرصة</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function updateModalRegisterButton(id) {
+      const btn = document.getElementById("modalRegisterBtn");
+      const isRegistered = registeredIds.has(id);
+      if (isRegistered) {
+        btn.className = "flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-emerald-50 text-[#0F766E] border border-emerald-300 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all";
+        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>تم التسجيل بنجاح</span>`;
+      } else {
+        btn.className = "flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] active:scale-[0.99] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-xs";
+        btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>التسجيل في الفرصة</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function toggleSaveCurrentModal() {
+      if (currentModalId !== null) {
+        toggleSaveOpportunity(currentModalId);
+      }
+    }
+
+    // التسجيل في الفرصة داخل النافذة
+    function toggleRegistrationForm() {
+      if (currentModalId === null) return;
+      if (registeredIds.has(currentModalId)) {
+        showToast("أنت مسجّل بالفعل في هذه الفرصة الأكاديمية");
+        return;
+      }
+      const formBox = document.getElementById("registrationFormBox");
+      formBox.classList.toggle("hidden");
+      lucide.createIcons();
+    }
+
+    function hideRegistrationForm() {
+      document.getElementById("registrationFormBox").classList.add("hidden");
+    }
+
+    function submitRegistration() {
+      if (currentModalId === null) return;
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim();
+
+      if (!name || !email) {
+        showToast("يرجى إدخال الاسم الكامل والبريد الإلكتروني");
+        return;
+      }
+
+      registeredIds.add(currentModalId);
+      document.getElementById("registeredCounterText").textContent = registeredIds.size;
+      hideRegistrationForm();
+      updateModalRegisterButton(currentModalId);
+      applyFilters();
+      showToast("تم تأكيد تسجيلك وإرسال التفاصيل إلى بريدك الإلكتروني");
+    }
+
+    // مشاركة الفرصة (نسخ الرابط)
+    function shareCurrentOpportunity() {
+      const item = opportunitiesData.find(o => o.id === currentModalId);
+      const textToCopy = item ? `${item.title} - منصة المسارات البحثية` : window.location.href;
+
+      const tempInput = document.createElement("input");
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      showToast("تم نسخ رابط الفرصة للمشاركة");
+    }
+
+    // تفاعلات الشريط العلوي
+    function switchNavTab(btn, label) {
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.classList.remove("active", "text-[#0F766E]", "border-[#0F766E]", "font-bold");
+        tab.classList.add("text-slate-600", "border-transparent", "font-semibold");
+      });
+      btn.classList.add("active", "text-[#0F766E]", "border-[#0F766E]", "font-bold");
+      btn.classList.remove("text-slate-600", "border-transparent", "font-semibold");
+
+      if (label !== "فرص وورش العمل") {
+        showToast(`قسم "${label}" جاهز للتصفح — تم عرض الفرص المرتبطة`);
+      }
+    }
+
+    function switchNavTabMobile(label) {
+      document.getElementById("mobileMenu").classList.add("hidden");
+      if (label !== "فرص وورش العمل") {
+        showToast(`تم الانتقال إلى قسم "${label}"`);
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function toggleNotifications() {
+      document.getElementById("profileDropdown").classList.add("hidden");
+      document.getElementById("notifDropdown").classList.toggle("hidden");
+    }
+
+    function markNotificationsRead() {
+      document.getElementById("notifBadge").classList.add("hidden");
+      document.getElementById("notifDropdown").classList.add("hidden");
+      showToast("تم تحديد جميع الإشعارات كمقروءة");
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById("notifDropdown").classList.add("hidden");
+      document.getElementById("profileDropdown").classList.toggle("hidden");
+    }
+
+    function focusSearchInput() {
+      const input = document.getElementById("searchInput");
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    }
+
+    function resetAllAndScroll(e) {
+      e.preventDefault();
+      resetFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // إغلاق القوائم المنسدلة عند النقر خارجها أو الضغط على Esc
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("notifContainer").contains(e.target)) {
+        document.getElementById("notifDropdown").classList.add("hidden");
+      }
+      if (!document.getElementById("profileContainer").contains(e.target)) {
+        document.getElementById("profileDropdown").classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && currentModalId !== null) {
+        closeModal();
+      }
+    });
+
+    // عرض رسالة Toast
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = message;
+
+      toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3000);
+    }
+
+    // التهيئة الأولية عند تحميل الصفحة
+    window.addEventListener("DOMContentLoaded", () => {
+      renderOpportunities(opportunitiesData);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

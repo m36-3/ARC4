@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المسارات البحثية | دليل المجلات العلمية المعتمدة</title>
+
+  <!-- استيراد خط Cairo و IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              teal: '#0F766E',
+              tealHover: '#115E59',
+              emerald: '#10B981',
+              surface: '#F1F5F9',
+              inner: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #F1F5F9;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* حركات البطاقات والظهور التدريجي */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .journal-card {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .journal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 118, 110, 0.07);
+      border-color: #CBD5E1;
+    }
+
+    /* حركة اللوحة الجانبية (Slide-Over Drawer) */
+    .drawer-backdrop {
+      transition: opacity 0.28s ease, backdrop-filter 0.28s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .drawer-hidden .drawer-panel {
+      transform: translateX(-100%);
+    }
+
+    .drawer-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-visible .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* حركة النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-box {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-hidden .modal-box {
+      transform: scale(0.96) translateY(12px);
+      opacity: 0;
+    }
+
+    .modal-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-visible .modal-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- =========================================================
+       1. الشريط العلوي الموحد (Top Global Navigation Bar)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[70px]">
+
+        <!-- الشعار ثنائي اللغة (يمين) -->
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0F172A] flex items-center justify-center text-white shadow-xs group-hover:bg-[#0F766E] transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <path d="M7 13l3-3 3 3 4-4" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-slate-900 text-sm sm:text-base tracking-tight">منصة المسارات البحثية</div>
+            <div class="text-[11px] text-slate-500 font-medium">Research Pathways Platform</div>
+          </div>
+        </a>
+
+        <!-- روابط التنقل الرئيسية (وسط) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2 h-full" aria-label="القائمة الرئيسية">
+          <a href="index.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="home" class="w-4 h-4"></i>
+            <span>الرئيسية</span>
+          </a>
+          <a href="levels.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>خريطة التعلم</span>
+          </a>
+          <a href="forsa.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>فرص وورش العمل</span>
+          </a>
+          <a href="mgala.html" class="nav-tab active h-full px-3.5 flex items-center gap-2 text-sm font-bold text-[#0F766E] border-b-[3px] border-[#0F766E] transition-all active" aria-current="page">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>دليل النشر</span>
+          </a>
+          <a href="tools.html" class="nav-tab h-full px-3.5 flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-900 border-b-[3px] border-transparent transition-all">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            <span>أدوات الباحث</span>
+          </a>
+        </nav>
+
+        <!-- أدوات المستخدم (يسار) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- زر المصطلحات السريع في الهيدر للشاشات المتوسطة والكبيرة -->
+          <button
+            onclick="openGlossaryModal()"
+            class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-[#0F766E] border border-teal-200/80 text-xs font-bold transition-colors"
+          >
+            <i data-lucide="book-a" class="w-3.5 h-3.5"></i>
+            <span>المصطلحات</span>
+          </button>
+
+          <!-- زر البحث السريع -->
+          <button onclick="focusSearchInput()" title="بحث سريع" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <!-- زر الإشعارات -->
+          <div class="relative" id="notifContainer">
+            <button onclick="toggleNotifications()" title="الإشعارات" class="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span id="notifBadge" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">2</span>
+            </button>
+            <!-- قائمة الإشعارات -->
+            <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 text-right">
+              <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                <span class="font-bold text-sm text-slate-900">تحديثات دليل النشر</span>
+                <button onclick="markNotificationsRead()" class="text-xs text-[#0F766E] hover:underline font-semibold">تحديد الكل كمقروء</button>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+                  <p class="font-bold text-slate-800">تحديث سجل الفهرسة (ديسمبر 2026)</p>
+                  <p class="text-slate-600 mt-0.5">تم التحقق من فهرسة 4 مجلات عراقية محكّمة في Scopus و IASJ.</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <p class="font-bold text-slate-800">إضافة أدلة التقديم لكل مجلة</p>
+                  <p class="text-slate-600 mt-0.5">يمكنك الآن تصفح شروط التنسيق وقائمة التحقق الخاصة بكل مجلة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الملف الشخصي -->
+          <div class="relative" id="profileContainer">
+            <button onclick="toggleProfileMenu()" class="flex items-center gap-2 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200">
+              <div class="w-8 h-8 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center ring-2 ring-slate-200">
+                <span>م إ</span>
+              </div>
+              <span class="hidden sm:inline text-sm font-bold text-slate-800">مصطفى إبراهيم</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+            </button>
+
+            <div id="profileDropdown" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 text-right">
+              <div class="px-3 py-2 border-b border-slate-100 mb-1">
+                <div class="font-bold text-sm text-slate-900">مصطفى إبراهيم</div>
+                <div class="text-xs text-slate-500">باحث أكاديمي • بغداد</div>
+              </div>
+              <button onclick="toggleSavedFilter()" class="w-full flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="bookmark" class="w-4 h-4 text-[#0F766E]"></i>
+                  المجلات المحفوظة
+                </span>
+                <span id="savedCounterBadge" class="px-2 py-0.5 rounded-full bg-teal-100 text-[#0F766E] font-bold">0</span>
+              </button>
+              <button onclick="openGlossaryModal(); document.getElementById('profileDropdown').classList.add('hidden');" class="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+                <i data-lucide="book-a" class="w-4 h-4 text-slate-500"></i>
+                قاموس المصطلحات البحثية
+              </button>
+            </div>
+          </div>
+
+          <!-- زر القائمة للهاتف -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-xl">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- قائمة الهاتف -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <a href="index.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">الرئيسية</a>
+        <a href="levels.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">خريطة التعلم</a>
+        <a href="forsa.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">فرص وورش العمل</a>
+        <a href="mgala.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-bold text-[#0F766E] bg-teal-50/70" aria-current="page">دليل النشر</a>
+        <a href="tools.html" class="block w-full text-right px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50">أدوات الباحث</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       المحتوى الرئيسي للصفحة (Main Content)
+  ========================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 2. بطاقة العنوان والإحصائيات (Hero & KPI Summary Card - Image 1) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-2xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <h1 class="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">دليل المجلات العلمية المعتمدة</h1>
+          <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+            استكشف المجلات الأكاديمية المحكّمة، وتحقق من الفهرسة، التخصص، ورسوم النشر ودليل التقديم قبل إرسال بحثك.
+          </p>
+        </div>
+
+        <!-- أزرار الوصول السريع للمجلات العراقية والمصطلحات -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            onclick="filterByIraqiQuick()"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xs transition-all"
+          >
+            <span class="text-base leading-none">🇮🇶</span>
+            <span>مجلات عراقية معتمدة</span>
+          </button>
+
+          <button
+            onclick="openGlossaryModal()"
+            class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-2xs transition-all"
+          >
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>خانة المصطلحات البحثية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط الإحصائيات الرباعي -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- إجمالي المجلات -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 shadow-2xs">
+            <i data-lucide="library" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            إجمالي المجلات: <span id="kpiTotalCount" class="text-slate-950 font-extrabold">8</span>
+          </div>
+        </div>
+
+        <!-- مفهرسة بالكامل -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-[#0F766E] shrink-0">
+            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            مفهرسة بالكامل: <span id="kpiIndexedCount" class="text-[#0F766E] font-extrabold">8</span>
+          </div>
+        </div>
+
+        <!-- مجلات عراقية -->
+        <div onclick="filterByIraqiQuick()" class="cursor-pointer bg-[#F8FAFC] hover:bg-teal-50/40 border border-slate-200/80 hover:border-teal-200 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3 transition-colors">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 shadow-2xs">
+            <i data-lucide="landmark" class="w-4 h-4 text-[#0F766E]"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            مجلات عراقية: <span id="kpiIraqiCount" class="text-slate-950 font-extrabold">4</span>
+          </div>
+        </div>
+
+        <!-- محدّث -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-4 py-3.5 flex items-center justify-center sm:justify-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 shadow-2xs">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </div>
+          <div class="text-sm font-bold text-slate-800">
+            محدّث: <span class="text-slate-950 font-extrabold">ديسمبر 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شريط البحث والفلاتر المتعددة (Search & Filters Bar - Image 1 + Country Filter) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+      <div class="flex flex-col xl:flex-row items-stretch xl:items-center gap-3">
+        <!-- حقل البحث وزر البحث -->
+        <div class="flex flex-1 gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="applyFilters()"
+              placeholder="ابحث باسم المجلة، ISSN، أو دار النشر..."
+              class="w-full h-11 pr-10 pl-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 transition-all"
+            />
+          </div>
+          <button
+            onclick="applyFilters()"
+            class="h-11 px-6 rounded-xl bg-[#0F766E] hover:bg-[#115E59] active:scale-[0.98] text-white text-sm font-bold transition-all shadow-2xs shrink-0"
+          >
+            بحث
+          </button>
+        </div>
+
+        <!-- القوائم المنسدلة للفلترة (الفهرسة، التخصص، البلد، حالة النشر) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filterIndexing" onchange="applyFilters()" aria-label="الفهرسة" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">الفهرسة (PubMed / Scopus)</option>
+            <option value="Scopus">Scopus</option>
+            <option value="PubMed">PubMed</option>
+            <option value="MEDLINE">MEDLINE</option>
+            <option value="IASJ">المجلات الأكاديمية العراقية (IASJ)</option>
+            <option value="DOAJ">DOAJ</option>
+          </select>
+
+          <select id="filterSpecialty" onchange="applyFilters()" aria-label="التخصص" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">التخصص: الكل</option>
+            <option value="التخدير والعناية المركزة">التخدير والعناية المركزة</option>
+            <option value="العلوم الطبية والصحية">العلوم الطبية والصحية</option>
+            <option value="العلوم الصرفة والتطبيقية">العلوم الصرفة والتطبيقية</option>
+            <option value="التقنيات الهندسية والطبية">التقنيات الهندسية والطبية</option>
+          </select>
+
+          <select id="filterCountry" onchange="applyFilters()" aria-label="البلد" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">البلد: الكل</option>
+            <option value="العراق">🇮🇶 العراق</option>
+            <option value="المملكة المتحدة">🇬🇧 المملكة المتحدة</option>
+          </select>
+
+          <select id="filterAccess" onchange="applyFilters()" aria-label="حالة النشر" class="h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:border-[#0F766E] cursor-pointer">
+            <option value="all">حالة النشر: الكل</option>
+            <option value="مجاني">مجاني بدون رسوم</option>
+            <option value="وصول مفتوح">وصول مفتوح (APC)</option>
+            <option value="مجلة محكّمة">مجلة محكّمة</option>
+          </select>
+
+          <button
+            id="resetFiltersBtn"
+            onclick="resetFilters()"
+            class="hidden h-11 px-3.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>مسح</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. شريط التبديل السريع وعدد النتائج -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="sectionHeadingTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">المجلات العلمية المعتمدة</h2>
+          <p id="resultsCountText" class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">عرض 8 مجلات علمية مطابقة</p>
+        </div>
+
+        <!-- تبويبات التصنيف السريع (الكل | مجلات عراقية | مجلات دولية | المحفوظة) -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs">
+          <button id="tabAll" onclick="setQuickCategory('all')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white transition-all">
+            جميع المجلات
+          </button>
+          <button id="tabIraqi" onclick="setQuickCategory('iraqi')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+            <span>🇮🇶 مجلات عراقية</span>
+            <span class="px-1.5 py-0.2 rounded-full bg-emerald-50 text-[#0F766E] border border-emerald-200 text-[11px]">4</span>
+          </button>
+          <button id="tabIntl" onclick="setQuickCategory('intl')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+            مجلات دولية
+          </button>
+          <button id="tabSaved" onclick="setQuickCategory('saved')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+            <span>المحفوظة</span>
+            <span id="inlineSavedCount" class="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 text-[11px]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. شبكة بطاقات المجلات (2-Column Grid matching Image 1) -->
+      <div id="journalsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- يتم توليد البطاقات ديناميكياً بواسطة JavaScript -->
+      </div>
+
+      <!-- حالة عدم وجود نتائج -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900">لا توجد مجلات مطابقة لمعايير البحث الحالية</h3>
+        <p class="text-sm text-slate-500 mt-1">جرّب تعديل كلمات البحث أو إعادة ضبط الفلاتر لعرض جميع المجلات المعتمدة.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold transition-colors">
+          عرض جميع المجلات
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. قسم مصغّر للمصطلحات البحثية الأساسية (Glossary Preview Strip) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200/70 flex items-center justify-center shrink-0">
+            <i data-lucide="book-a" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">خانة المصطلحات البحثية والنشر العلمي</h3>
+            <p class="text-xs text-slate-500">تعرّف بسرعة على أبرز المصطلحات الأكاديمية قبل اختيار المجلة وإرسال بحثك</p>
+          </div>
+        </div>
+        <button
+          onclick="openGlossaryModal()"
+          class="px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-teal-50 text-[#0F766E] border border-slate-200 hover:border-teal-200 text-xs font-bold flex items-center gap-1.5 transition-colors self-start sm:self-auto"
+        >
+          <span>فتح القاموس الكامل (12 مصطلحاً)</span>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div onclick="openGlossaryModal('APC')" class="cursor-pointer bg-[#F8FAFC] hover:bg-teal-50/50 border border-slate-200/80 hover:border-teal-200 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-[#0F766E]">APC</span>
+            <span class="text-[11px] font-bold text-slate-500">رسوم النشر</span>
+          </div>
+          <p class="text-xs text-slate-600 line-clamp-2">رسوم معالجة المقالات التي تفرضها مجلات الوصول المفتوح بعد قبول البحث.</p>
+        </div>
+
+        <div onclick="openGlossaryModal('Quartile')" class="cursor-pointer bg-[#F8FAFC] hover:bg-teal-50/50 border border-slate-200/80 hover:border-teal-200 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-[#0F766E]">Quartiles (Q1–Q4)</span>
+            <span class="text-[11px] font-bold text-slate-500">الأرباع التصنيفية</span>
+          </div>
+          <p class="text-xs text-slate-600 line-clamp-2">تصنيف المجلات في Scopus أو WoS إلى أربعة مستويات حسب قوة الاستشهاد.</p>
+        </div>
+
+        <div onclick="openGlossaryModal('Peer Review')" class="cursor-pointer bg-[#F8FAFC] hover:bg-teal-50/50 border border-slate-200/80 hover:border-teal-200 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-[#0F766E]">Double-Blind Review</span>
+            <span class="text-[11px] font-bold text-slate-500">التحكيم المزدوج</span>
+          </div>
+          <p class="text-xs text-slate-600 line-clamp-2">نظام تحكيم تُخفى فيه هوية الباحث والمحكّم لضمان النزاهة والموضوعية العلمية.</p>
+        </div>
+
+        <div onclick="openGlossaryModal('IASJ')" class="cursor-pointer bg-[#F8FAFC] hover:bg-teal-50/50 border border-slate-200/80 hover:border-teal-200 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-[#0F766E]">IASJ</span>
+            <span class="text-[11px] font-bold text-slate-500">المجلات العراقية</span>
+          </div>
+          <p class="text-xs text-slate-600 line-clamp-2">المنصة الرسمية للمجلات الأكاديمية والعلمية العراقية التابعة لوزارة التعليم العالي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. شريط التنبيه المنهجي للباحثين (Exact match to Image 1) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-2xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+            <i data-lucide="info" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">تنبيه منهجي للباحثين</h3>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+            <span>التحقق من سجل الفهرسة الحالي</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+            <span>مراجعة سياسة رسوم النشر (APC)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+            <span>مطابقة نطاق البحث مع تخصص المجلة</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
+            <span>تجنب المجلات الوهمية</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       تذييل الصفحة
+  ========================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold">© 2026 منصة المسارات البحثية (Research Pathways Platform) — دليل النشر والمجلات العلمية المعتمدة.</p>
+      <div class="flex items-center gap-4">
+        <button onclick="openGlossaryModal()" class="hover:text-[#0F766E] font-semibold">قاموس المصطلحات</button>
+        <button onclick="filterByIraqiQuick()" class="hover:text-[#0F766E] font-semibold">المجلات العراقية</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. اللوحة الجانبية لـ "ملف المجلة" (Slide-Over Drawer - Image 2)
+  ========================================================== -->
+  <div
+    id="journalDrawer"
+    class="drawer-backdrop drawer-hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex justify-end"
+    onclick="handleDrawerBackdrop(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerJournalTitle"
+  >
+    <div class="drawer-panel w-full max-w-xl bg-white h-full shadow-2xl border-r border-slate-200 flex flex-col justify-between overflow-hidden">
+
+      <!-- رأس اللوحة الجانبية (مطابق للصورة الثانية) -->
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200/70 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold tracking-wider text-[#0F766E] uppercase">JOURNAL PROFILE</div>
+            <div class="text-base font-extrabold text-slate-900 leading-tight">ملف المجلة</div>
+          </div>
+        </div>
+
+        <button
+          onclick="closeDrawer()"
+          aria-label="إغلاق ملف المجلة"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- محتوى اللوحة القابل للتمرير -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+
+        <!-- عنوان المجلة والشارات والناشر -->
+        <div class="space-y-2.5">
+          <h2 id="drawerJournalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+            BMC Anesthesiology
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drawerStatusBadge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-[#0F766E] border border-emerald-200/70 text-xs font-bold">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>مفهرسة بالكامل</span>
+            </span>
+            <span id="drawerSpecialtyBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200/70 text-xs font-bold">
+              التخدير والعناية المركزة
+            </span>
+            <span id="drawerQuartileBadge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200 text-xs font-extrabold">
+              Q2
+            </span>
+          </div>
+
+          <p id="drawerPublisherCountry" class="text-xs sm:text-sm font-semibold text-slate-600">
+            الناشر: BMC (Springer Nature) • المملكة المتحدة
+          </p>
+        </div>
+
+        <!-- شريط البيانات الثلاثي (ISSN، تاريخ التحديث، رسوم النشر APC - مطابق للصورة الثانية) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="credit-card" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">الرقم المعياري ISSN</div>
+              <div id="drawerIssn" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">1471-2253</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">تاريخ التحديث:</div>
+              <div id="drawerUpdated" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">ديسمبر 2026</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-teal-50 text-[#0F766E] flex items-center justify-center shrink-0">
+              <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 font-semibold">رسوم النشر APC:</div>
+              <div id="drawerApc" class="text-xs sm:text-sm font-extrabold text-[#0F766E] mt-0.5">$2,400 USD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة نبذة عن المجلة (مطابق للصورة الثانية) -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2">
+            <i data-lucide="info" class="w-4 h-4 text-[#0F766E]"></i>
+            <span>نبذة عن المجلة</span>
+          </div>
+          <p id="drawerAbout" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+            مجلة علمية محكمة متخصصة في مجالات التخدير، والعناية المركزة، وطب ما قبل وبعد العمليات الجراحية، مفهرسة في PubMed و MEDLINE وتتميز بمعايير مراجعة دقيقة.
+          </p>
+        </div>
+
+        <!-- بطاقة ما يحتاج الباحث معرفته (مؤشرات التحكيم، القبول، الاستلال) -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4 space-y-3">
+          <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#0F766E]"></i>
+            <span>مؤشرات التحكيم والنشر للباحث</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200/70">
+              <span class="text-slate-500 block">متوسط مدة التحكيم</span>
+              <span id="drawerReviewTime" class="font-extrabold text-slate-900 mt-0.5 block">6 - 8 أسابيع</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200/70">
+              <span class="text-slate-500 block">نسبة القبول التقريبية</span>
+              <span id="drawerAcceptance" class="font-extrabold text-[#0F766E] mt-0.5 block">38%</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200/70">
+              <span class="text-slate-500 block">نظام التحكيم العلمي</span>
+              <span id="drawerPeerReview" class="font-extrabold text-slate-900 mt-0.5 block">تحكيم مزدوج التعمية</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200/70">
+              <span class="text-slate-500 block">نسبة الاستلال المسموحة</span>
+              <span id="drawerPlagiarism" class="font-extrabold text-red-600 mt-0.5 block">أقل من 15%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقة التخصصات والفهرسة المسجلة (مطابق للصورة الثانية) -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4">
+          <div class="flex items-center gap-2 font-extrabold text-slate-900 text-sm mb-2.5">
+            <i data-lucide="tag" class="w-4 h-4 text-[#0F766E]"></i>
+            <span>التخصصات والفهرسة المسجلة</span>
+          </div>
+          <ul id="drawerIndexingList" class="space-y-2 text-xs sm:text-[13px] text-slate-700">
+            <!-- يتم حقن البنود ديناميكياً -->
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- شريط الأزرار السفلي للوحة الجانبية (مطابق للصورة الثانية + زر دليل النشر) -->
+      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <!-- زر زيارة الموقع الرسمي -->
+        <button
+          onclick="visitOfficialWebsite()"
+          class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-2xs"
+        >
+          <span>زيارة الموقع الرسمي</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </button>
+
+        <!-- أزرار دليل النشر والحفظ والمشاركة -->
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+          <button
+            onclick="openGuideFromDrawer()"
+            class="px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-[#0F766E] border border-teal-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>دليل النشر</span>
+          </button>
+
+          <button
+            id="drawerSaveBtn"
+            onclick="toggleSaveCurrentDrawer()"
+            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="bookmark" class="w-4 h-4 text-slate-500"></i>
+            <span>حفظ المجلة</span>
+          </button>
+
+          <button
+            onclick="shareCurrentJournal()"
+            class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
+          >
+            <i data-lucide="share-2" class="w-4 h-4 text-slate-500"></i>
+            <span>مشاركة</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       9. نافذة "دليل النشر للمجلة" التفاعلية (Journal Publishing Guide Modal)
+  ========================================================== -->
+  <div
+    id="publishingGuideModal"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    onclick="if(event.target.id === 'publishingGuideModal') closePublishingGuide()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-box bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-auto">
+      <!-- رأس نافذة دليل النشر -->
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200 flex items-center justify-center">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-[#0F766E] block">دليل النشر والتقديم خطوة بخطوة</span>
+            <h3 id="guideModalJournalName" class="text-base sm:text-lg font-extrabold text-slate-900">BMC Anesthesiology</h3>
+          </div>
+        </div>
+        <button onclick="closePublishingGuide()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- محتوى دليل النشر -->
+      <div class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto space-y-5">
+
+        <!-- ملخص المواصفات الفنية للبحث -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3">
+            <div class="text-[11px] text-slate-500 font-semibold">نمط توثيق المراجع</div>
+            <div id="guideRefStyle" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">Vancouver Style</div>
+          </div>
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3">
+            <div class="text-[11px] text-slate-500 font-semibold">الحد الأقصى للاستلال</div>
+            <div id="guidePlagiarismLimit" class="text-xs sm:text-sm font-extrabold text-red-600 mt-0.5">أقل من 15% (Turnitin)</div>
+          </div>
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3">
+            <div class="text-[11px] text-slate-500 font-semibold">هيكلية البحث المطلوبة</div>
+            <div id="guideStructure" class="text-xs sm:text-sm font-extrabold text-[#0F766E] mt-0.5">IMRAD القياسية</div>
+          </div>
+        </div>
+
+        <!-- خطوات النشر في هذه المجلة -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="list-ordered" class="w-4 h-4 text-[#0F766E]"></i>
+            <span>خطوات التقديم المعتمدة في المجلة</span>
+          </h4>
+          <div id="guideStepsContainer" class="space-y-2.5">
+            <!-- يتم حقن الخطوات ديناميكياً -->
+          </div>
+        </div>
+
+        <!-- قائمة التحقق التفاعلية قبل الإرسال -->
+        <div class="bg-teal-50/50 border border-teal-200/80 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="check-square" class="w-4 h-4 text-[#0F766E]"></i>
+              <span>قائمة التحقق التفاعلية للباحث قبل الإرسال</span>
+            </h4>
+            <span id="checklistProgressText" class="text-xs font-extrabold text-[#0F766E]">0 / 4 مكتمل</span>
+          </div>
+
+          <div id="guideChecklistItems" class="space-y-2">
+            <!-- عناصر قابلة للتحديد -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- تذييل نافذة دليل النشر -->
+      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
+        <button
+          onclick="closePublishingGuide()"
+          class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold"
+        >
+          إغلاق الدليل
+        </button>
+        <button
+          onclick="visitOfficialWebsite()"
+          class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold flex items-center gap-2"
+        >
+          <span>الانتقال لبوابة التقديم الرسمية</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       10. نافذة "خانة المصطلحات البحثية" التفاعلية (Glossary Modal)
+  ========================================================== -->
+  <div
+    id="glossaryModal"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    onclick="if(event.target.id === 'glossaryModal') closeGlossaryModal()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal-box bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-auto">
+      <!-- رأس القاموس -->
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-200 flex items-center justify-center">
+            <i data-lucide="book-a" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">قاموس المصطلحات البحثية والنشر العلمي</h3>
+            <p class="text-xs text-slate-500">شرح مبسط ودقيق لأهم المصطلحات الأكاديمية التي تواجه الباحث</p>
+          </div>
+        </div>
+        <button onclick="closeGlossaryModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- شريط البحث داخل المصطلحات -->
+      <div class="px-5 sm:px-6 pt-4 pb-2 bg-white">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="glossarySearchInput"
+            oninput="renderGlossaryTerms()"
+            placeholder="ابحث عن مصطلح بالعربية أو الإنجليزية (مثل: APC, Scopus, Q1, استلال, IASJ)..."
+            class="w-full h-11 pr-10 pl-4 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-[#0F766E]"
+          />
+        </div>
+      </div>
+
+      <!-- قائمة المصطلحات -->
+      <div id="glossaryTermsList" class="p-5 sm:p-6 max-h-[65vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- يتم توليد المصطلحات ديناميكياً -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       إشعار منبثق للتغذية الراجعة (Toast Notification)
+  ========================================================== -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 left-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-semibold max-w-sm"
+  >
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-4 h-4"></i>
+    </span>
+    <span id="toastMessage">تم تنفيذ العملية بنجاح</span>
+  </div>
+
+  <!-- =========================================================
+       البيانات والبرمجة التفاعلية (JavaScript)
+  ========================================================== -->
+  <script>
+    // قاعدة بيانات المجلات العلمية (4 دولية مطابقة للصورة + 4 مجلات عراقية معتمدة)
+    const journalsData = [
+      {
+        id: 1,
+        title: "BMC Anesthesiology",
+        publisher: "BMC (Springer Nature)",
+        country: "المملكة المتحدة",
+        isIraqi: false,
+        issn: "1471-2253",
+        statusLabel: "مفهرسة بالكامل",
+        typeBadge: "مجلة محكّمة",
+        accessCategory: "وصول مفتوح",
+        specialty: "التخدير والعناية المركزة",
+        indexing: ["PubMed", "MEDLINE", "Scopus"],
+        indexingSummary: "PubMed • MEDLINE",
+        quartile: "Q2",
+        apc: "$2,400",
+        apcFull: "$2,400 USD",
+        updated: "ديسمبر 2026",
+        reviewTime: "6 - 8 أسابيع",
+        acceptanceRate: "38%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 15%",
+        refStyle: "Vancouver (رقمية)",
+        about: "مجلة علمية محكمة متخصصة في مجالات التخدير، والعناية المركزة، وطب ما قبل وبعد العمليات الجراحية، مفهرسة في PubMed و MEDLINE وتتميز بمعايير مراجعة دقيقة.",
+        indexingNotes: [
+          "التخدير والعناية المركزة والطب السريري",
+          "مفهرسة في PubMed و MEDLINE و Scopus",
+          "ملاحظة: يُنصح بالتحقق من حالة الفهرسة والرسوم على الموقع الرسمي قبل التقديم"
+        ],
+        guideSteps: [
+          { title: "إعداد المخطوطة وفق قالب BMC", desc: "تنسيق البحث بصيغة Word أو LaTeX مع فصل صفحة العنوان ومعلومات المؤلفين عن ملف البحث الأساسي." },
+          { title: "إرفاق الموافقة الأخلاقية (IRB)", desc: "تقديم رقم موافقة لجنة الأخلاقيات الطبية والموافقة المستنيرة للمرضى في الدراسات السريرية." },
+          { title: "توثيق المراجع بنمط Vancouver", desc: "ترقيم المراجع بالتسلسل حسب ظهورها في النص باستخدام الأقواس المربعة [1]." },
+          { title: "التقديم عبر نظام Editorial Manager", desc: "رفع الملفات وخطاب التقديم (Cover Letter) ومتابعة حالة التحكيم إلكترونياً." }
+        ]
+      },
+      {
+        id: 2,
+        title: "BJA Open",
+        publisher: "Elsevier",
+        country: "المملكة المتحدة",
+        isIraqi: false,
+        issn: "2772-6096",
+        statusLabel: "مفهرسة بالكامل",
+        typeBadge: "وصول مفتوح",
+        accessCategory: "وصول مفتوح",
+        specialty: "التخدير والعناية المركزة",
+        indexing: ["PubMed", "Scopus"],
+        indexingSummary: "PubMed Central • Scopus",
+        quartile: "Q1",
+        apc: "$1,850",
+        apcFull: "$1,850 USD",
+        updated: "ديسمبر 2026",
+        reviewTime: "4 - 6 أسابيع",
+        acceptanceRate: "42%",
+        peerReviewType: "تحكيم أحادي التعمية",
+        plagiarismLimit: "أقل من 15%",
+        refStyle: "Vancouver / AMA",
+        about: "مجلة وصول مفتوح شقيقة للمجلة البريطانية للتخدير تصدر عن دار Elsevier، وتنشر الأبحاث السريرية والتجريبية عالية الجودة في طب التخدير والعناية الحرجة.",
+        indexingNotes: [
+          "طب التخدير، طب الألم، والعناية الحرجة",
+          "مفهرسة في PubMed Central و Scopus (الربع الأول Q1)",
+          "ملاحظة: توفر إعفاءات أو خصومات للباحثين من الدول المؤهلة عبر برنامج Research4Life"
+        ],
+        guideSteps: [
+          { title: "اختيار نوع المقالة البحثية", desc: "تحديد ما إذا كان البحث دراسة سريرية أصلية (Original Article) أو مراجعة منهجية أو تقرير حالة." },
+          { title: "فحص الاستلال وتصريح تضارب المصالح", desc: "إرفاق نموذج الإفصاح المالي وتضارب المصالح لجميع المؤلفين المشاركين." },
+          { title: "التقديم عبر بوابة Editorial Manager", desc: "رفع المخطوطة والرسوم البيانية بدقة لا تقل عن 300 DPI." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Anaesthesia",
+        publisher: "Wiley-Blackwell",
+        country: "المملكة المتحدة",
+        isIraqi: false,
+        issn: "0003-2409",
+        statusLabel: "مفهرسة بالكامل",
+        typeBadge: "مجلة محكّمة",
+        accessCategory: "مجلة محكّمة",
+        specialty: "التخدير والعناية المركزة",
+        indexing: ["MEDLINE", "PubMed", "Scopus"],
+        indexingSummary: "MEDLINE • PubMed",
+        quartile: "Q1",
+        apc: "$2,900",
+        apcFull: "$2,900 USD (اختياري)",
+        updated: "ديسمبر 2026",
+        reviewTime: "5 - 7 أسابيع",
+        acceptanceRate: "22%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 12%",
+        refStyle: "Vancouver",
+        about: "المجلة الرسمية لجمعية أطباء التخدير في بريطانيا وأيرلندا، وتعد من أعرق المجلات العالمية ذات معامل التأثير المرتفع في تخصص التخدير والإنعاش.",
+        indexingNotes: [
+          "التخدير السريري، الإنعاش، وسلامة المرضى",
+          "مفهرسة في MEDLINE و PubMed و Scopus",
+          "ملاحظة: تدعم النشر التقليدي المجاني أو الوصول المفتوح مقابل رسوم APC"
+        ],
+        guideSteps: [
+          { title: "الالتزام بقوائم CONSORT أو PRISMA", desc: "إرفاق قائمة التحقق المنهجية المناسبة لنوع الدراسة السريرية أو المراجعة." },
+          { title: "تسجيل التجارب السريرية مسبقاً", desc: "توفير رقم تسجيل الدراسة في سجل دولي معتمد مثل ClinicalTrials.gov قبل بدء جمع البيانات." },
+          { title: "رفع البحث عبر بوابة Wiley Research Exchange", desc: "إدخال بيانات المؤلفين وربط حساب ORCID للباحث المراسل." }
+        ]
+      },
+      {
+        id: 4,
+        title: "British Journal of Anaesthesia",
+        publisher: "Elsevier",
+        country: "المملكة المتحدة",
+        isIraqi: false,
+        issn: "1471-6771",
+        statusLabel: "مفهرسة بالكامل",
+        typeBadge: "مجلة رائدة",
+        accessCategory: "مجلة محكّمة",
+        specialty: "التخدير والعناية المركزة",
+        indexing: ["PubMed", "MEDLINE", "Scopus"],
+        indexingSummary: "PubMed • MEDLINE • Scopus",
+        quartile: "Q1",
+        apc: "$3,200",
+        apcFull: "$3,200 USD (اختياري)",
+        updated: "ديسمبر 2026",
+        reviewTime: "4 - 6 أسابيع",
+        acceptanceRate: "18%",
+        peerReviewType: "تحكيم علمي صارم",
+        plagiarismLimit: "أقل من 10%",
+        refStyle: "BJA Numeric Style",
+        about: "مجلة علمية رائدة عالمياً تنشر أحدث الاكتشافات والبحوث الأساسية والسريرية في التخدير والعناية المركزة وعلاج الألم الحاد والمزمن.",
+        indexingNotes: [
+          "التخدير والعناية الحثيثة وعلم الأدوية السريري",
+          "مفهرسة بالكامل في PubMed و MEDLINE و Scopus (Q1)",
+          "ملاحظة: تتطلب ملخصاً منظماً (Structured Abstract) لا يتجاوز 250 كلمة"
+        ],
+        guideSteps: [
+          { title: "إعداد الملخص المنظم (250 كلمة)", desc: "تقسيم الملخص إلى: الخلفية، الطرق، النتائج، والاستنتاجات بوضوح وإيجاز." },
+          { title: "إخفاء هوية المؤسسة البحثية", desc: "إزالة أسماء المستشفيات والجامعات من متن البحث لضمان حيادية التحكيم." },
+          { title: "التقديم الإلكتروني عبر نظام Elsevier", desc: "مراجعة ملف PDF المولّد تلقائياً والموافقة عليه لإرساله إلى هيئة التحرير." }
+        ]
+      },
+      {
+        id: 5,
+        title: "المجلة العراقية للعلوم الطبية (IJMS)",
+        publisher: "كلية الطب - جامعة النهرين",
+        country: "العراق",
+        isIraqi: true,
+        issn: "1681-6579",
+        statusLabel: "معتمدة ومفهرسة",
+        typeBadge: "مجلة عراقية",
+        accessCategory: "مجاني",
+        specialty: "العلوم الطبية والصحية",
+        indexing: ["Scopus", "IASJ", "DOAJ"],
+        indexingSummary: "Scopus • IASJ • DOAJ",
+        quartile: "Q4",
+        apc: "100,000 د.ع",
+        apcFull: "100,000 د.ع (للباحث العراقي)",
+        updated: "ديسمبر 2026",
+        reviewTime: "6 - 10 أسابيع",
+        acceptanceRate: "45%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 20%",
+        refStyle: "Vancouver Style",
+        about: "مجلة علمية طبية محكّمة تصدر عن كلية الطب في جامعة النهرين ببغداد، معتمدة لأغراض الترقية العلمية ومفهرسة في مستوعب Scopus ومنصة IASJ.",
+        indexingNotes: [
+          "الطب السريري، الجراحة، والعلوم الطبية الأساسية",
+          "مفهرسة في Scopus و DOAJ ومنصة المجلات الأكاديمية العراقية IASJ",
+          "ملاحظة: معتمدة رسمياً للترقيات العلمية وطلبة الدراسات العليا في العراق"
+        ],
+        guideSteps: [
+          { title: "تنسيق البحث باللغة الإنجليزية", desc: "كتابة البحث بلغة إنجليزية سليمة مع ملخص باللغة العربية للباحثين العراقيين." },
+          { title: "إرفاق كتاب تأييد الاستلال", desc: "تقديم تقرير فحص الاستلال الإلكتروني بنسبة لا تتجاوز 20% مع موافقة لجنة الأخلاقيات." },
+          { title: "التقديم عبر البوابة الإلكترونية للمجلة", desc: "رفع ملف البحث بصيغة Word وتعبئة استمارة تعهد عدم النشر المسبق." }
+        ]
+      },
+      {
+        id: 6,
+        title: "مجلة بغداد للعلوم (Baghdad Science Journal)",
+        publisher: "كلية العلوم للبنات - جامعة بغداد",
+        country: "العراق",
+        isIraqi: true,
+        issn: "2078-8665",
+        statusLabel: "مفهرسة في Scopus",
+        typeBadge: "مجلة عراقية",
+        accessCategory: "وصول مفتوح",
+        specialty: "العلوم الصرفة والتطبيقية",
+        indexing: ["Scopus", "DOAJ", "IASJ"],
+        indexingSummary: "Scopus (Q2) • DOAJ • IASJ",
+        quartile: "Q2",
+        apc: "$150 USD",
+        apcFull: "$150 USD (تخفيض للباحث العراقي)",
+        updated: "ديسمبر 2026",
+        reviewTime: "8 - 12 أسبوع",
+        acceptanceRate: "35%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 15%",
+        refStyle: "IEEE / Vancouver",
+        about: "من أبرز المجلات العلمية العراقية المفهرسة في مستوعب Scopus ضمن الربع الثاني (Q2)، وتنشر أبحاثاً أصيلة في علوم الحياة، الكيمياء، الفيزياء، والحاسوب.",
+        indexingNotes: [
+          "العلوم الصرفة، التقنيات الحيوية، وعلوم الحاسوب",
+          "مفهرسة في Scopus (Q2) و DOAJ و IASJ",
+          "ملاحظة: تتطلب استخدام القالب الرسمي للمجلة وتوثيق معرف ORCID لكل باحث"
+        ],
+        guideSteps: [
+          { title: "تحميل قالب المجلة الرسمي (Template)", desc: "تنسيق العناوين والجداول والهوامش باستخدام قالب MS Word المعتمد من المجلة." },
+          { title: "التدقيق اللغوي والمنهجي", desc: "مراجعة الصياغة الإنجليزية والتأكد من حداثة المصادر العلمية خلال آخر 5 سنوات." },
+          { title: "التقديم عبر نظام Open Journal Systems (OJS)", desc: "إنشاء حساب باحث ورفع ملف المخطوطة وصفحة العنوان بشكل منفصل." }
+        ]
+      },
+      {
+        id: 7,
+        title: "مجلة الكوفة الطبية (Kufa Medical Journal)",
+        publisher: "كلية الطب - جامعة الكوفة",
+        country: "العراق",
+        isIraqi: true,
+        issn: "2071-3592",
+        statusLabel: "معتمدة محلياً",
+        typeBadge: "مجلة عراقية",
+        accessCategory: "مجاني",
+        specialty: "العلوم الطبية والصحية",
+        indexing: ["IASJ", "DOAJ"],
+        indexingSummary: "IASJ • DOAJ • Crossref",
+        quartile: "معتمدة",
+        apc: "75,000 د.ع",
+        apcFull: "75,000 د.ع (أجور تحكيم ونشر)",
+        updated: "ديسمبر 2026",
+        reviewTime: "4 - 8 أسابيع",
+        acceptanceRate: "55%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 20%",
+        refStyle: "Vancouver Style",
+        about: "مجلة طبية محكّمة تصدر عن كلية الطب في جامعة الكوفة، تعنى بنشر البحوث الطبية السريرية والمختبرية وتمنح معرفات رقمية DOI لجميع البحوث المنشورة.",
+        indexingNotes: [
+          "الطب الباطني، الجراحة، طب المجتمع، والصيدلة",
+          "مفهرسة في منصة المجلات الأكاديمية العراقية IASJ و DOAJ",
+          "ملاحظة: معتمدة لأغراض الترقية العلمية ومناقشات طلبة البورد والدراسات العليا"
+        ],
+        guideSteps: [
+          { title: "تجهيز البحث وفق ضوابط المجلة", desc: "كتابة البحث بصيغة IMRAD مع الالتزام بعدد كلمات لا يتجاوز 4000 كلمة." },
+          { title: "إرفاق موافقة لجنة أخلاقيات البحث", desc: "تقديم كتاب موافقة المؤسسة الصحية أو الجامعية التي أُجريت فيها الدراسة." },
+          { title: "الإرسال عبر منصة IASJ / بوابة المجلة", desc: "رفع البحث ومتابعة ملاحظات المقوّمين العلميين خلال فترة التحكيم." }
+        ]
+      },
+      {
+        id: 8,
+        title: "مجلة التقنيات (Journal of Techniques - MTU)",
+        publisher: "الجامعة التقنية الوسطى - بغداد",
+        country: "العراق",
+        isIraqi: true,
+        issn: "2708-8383",
+        statusLabel: "معتمدة ومجانية",
+        typeBadge: "مجلة عراقية",
+        accessCategory: "مجاني",
+        specialty: "التقنيات الهندسية والطبية",
+        indexing: ["IASJ", "DOAJ"],
+        indexingSummary: "IASJ • DOAJ • Crossref",
+        quartile: "معتمدة",
+        apc: "مجاني",
+        apcFull: "مجاني بالكامل للباحثين",
+        updated: "ديسمبر 2026",
+        reviewTime: "4 - 6 أسابيع",
+        acceptanceRate: "60%",
+        peerReviewType: "تحكيم مزدوج التعمية",
+        plagiarismLimit: "أقل من 20%",
+        refStyle: "IEEE Style",
+        about: "مجلة علمية محكّمة تصدر عن الجامعة التقنية الوسطى في بغداد، تنشر البحوث التطبيقية في التقنيات الهندسية، الطبية، والصحية بدون رسوم نشر.",
+        indexingNotes: [
+          "التقنيات الطبية، هندسة الأجهزة الطبية، والتقنيات الهندسية",
+          "مفهرسة في IASJ و DOAJ وتمنح DOI لكل بحث",
+          "ملاحظة: النشر مجاني بالكامل دعماً للباحثين وطلبة الدراسات العليا"
+        ],
+        guideSteps: [
+          { title: "استخدام قالب الجامعة التقنية الوسطى", desc: "تنسيق البحث بنظام العمودين (Two-column) المعتمد في المجلات الهندسية والتقنية." },
+          { title: "توثيق المصادر بنمط IEEE", desc: "إدراج المراجع بأرقام متسلسلة داخل الأقواس [1] مع ذكر أرقام الصفحات والروابط." },
+          { title: "التقديم الإلكتروني المباشر", desc: "رفع المخطوطة عبر نظام OJS ومتابعة قرار هيئة التحرير." }
+        ]
+      }
+    ];
+
+    // بيانات قاموس المصطلحات البحثية (12 مصطلحاً شاملاً)
+    const glossaryData = [
+      {
+        term: "APC (Article Processing Charges)",
+        ar: "رسوم معالجة المقالات",
+        desc: "مبلغ مالي تفرضه بعض مجلات الوصول المفتوح (Open Access) على المؤلف أو مؤسسته بعد قبول البحث لتغطية تكاليف التحكيم والنشر وإتاحته مجاناً للقراء."
+      },
+      {
+        term: "Quartiles (Q1, Q2, Q3, Q4)",
+        ar: "الأرباع التصنيفية للمجلة",
+        desc: "تقسيم المجلات في كل تخصص داخل قواعد Scopus أو Web of Science إلى أربعة أرباع حسب مؤشر الاستشهاد؛ حيث يمثل Q1 أعلى 25% من المجلات تأثيراً."
+      },
+      {
+        term: "Impact Factor (IF)",
+        ar: "معامل التأثير",
+        desc: "مقياس سنوي تصدره مؤسسة Clarivate (Web of Science) يعكس متوسط عدد الاستشهادات التي حصلت عليها الأبحاث المنشورة في المجلة خلال السنتين الماضيتين."
+      },
+      {
+        term: "CiteScore",
+        ar: "مؤشر سايت سكور (Scopus)",
+        desc: "مقياس تصدره قاعدة Scopus لحساب متوسط الاستشهادات للأبحاث المنشورة في المجلة على مدى 4 سنوات، ويستخدم لتحديد الربع التصنيفي للمجلة."
+      },
+      {
+        term: "Double-Blind Peer Review",
+        ar: "التحكيم العلمي مزدوج التعمية",
+        desc: "أسلوب تحكيم يتم فيه إخفاء هوية الباحثين عن المحكّمين، وإخفاء هوية المحكّمين عن الباحثين لضمان تقييم علمي موضوعي خالٍ من التحيز."
+      },
+      {
+        term: "IASJ (Iraqi Academic Scientific Journals)",
+        ar: "المجلات الأكاديمية العلمية العراقية",
+        desc: "المنصة الرسمية التابعة لوزارة التعليم العالي والبحث العلمي العراقية، وتضم المجلات العراقية المحكّمة المعتمدة للترقيات العلمية والدراسات العليا."
+      },
+      {
+        term: "ISSN (International Standard Serial Number)",
+        ar: "الرقم المعياري الدولي للدوريات",
+        desc: "رمز تعريفي دولي مكون من 8 أرقام يميز كل مجلة علمية بشكل فريد (ويوجد رقم للنسخة المطبوعة وآخر للنسخة الإلكترونية e-ISSN)."
+      },
+      {
+        term: "Open Access (OA)",
+        ar: "الوصول المفتوح",
+        desc: "نموذج نشر يتيح لأي باحث أو قارئ حول العالم الاطلاع على النص الكامل للبحث وتحميله مجاناً دون الحاجة لاشتراك مدفوع."
+      },
+      {
+        term: "Predatory Journals",
+        ar: "المجلات المفترسة / الوهمية",
+        desc: "مجلات تجارية غير رصينة تدّعي التحكيم العلمي وتعد بالنشر السريع مقابل المال دون مراجعة حقيقية، ولا تُعتمد في الترقيات الأكاديمية."
+      },
+      {
+        term: "Plagiarism / Similarity Index",
+        ar: "الاستلال العلمي ونسبة التشابه",
+        desc: "نسبة تطابق نص البحث مع مصادر منشورة مسبقاً (تُفحص عبر برامج مثل Turnitin)، وتشترط معظم المجلات ألا تتجاوز 15% - 20%."
+      },
+      {
+        term: "DOI (Digital Object Identifier)",
+        ar: "معرّف الكائن الرقمي",
+        desc: "رابط رقمي دائم وفريد يُمنح لكل بحث منشور لضمان إمكانية الوصول إليه وتوثيقه بدقة حتى لو تغير رابط موقع المجلة."
+      },
+      {
+        term: "Cover Letter",
+        ar: "خطاب التقديم للمحرر",
+        desc: "رسالة رسمية يرفقها الباحث مع المخطوطة عند التقديم، يوضح فيها أهمية البحث وأصالته وتوافقه مع نطاق المجلة وعدم إرساله لمجلة أخرى."
+      }
+    ];
+
+    // حالة التطبيق (State)
+    let savedJournalIds = new Set();
+    let quickCategory = "all"; // 'all' | 'iraqi' | 'intl' | 'saved'
+    let currentDrawerJournalId = null;
+    let currentGuideJournalId = null;
+    let checklistState = {};
+
+    // عرض البطاقات في الشبكة (2 أعمدة مطابق للصورة الأولى)
+    function renderJournals(list) {
+      const grid = document.getElementById("journalsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCountText = document.getElementById("resultsCountText");
+
+      resultsCountText.textContent = `عرض ${list.length} ${list.length === 1 ? "مجلة علمية" : list.length <= 10 ? "مجلات علمية" : "مجلة علمية"} مطابقة`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map((item, idx) => {
+        const isSaved = savedJournalIds.has(item.id);
+        const flagIcon = item.isIraqi ? "🇮🇶" : "🇬🇧";
+
+        return `
+          <article
+            style="animation-delay: ${idx * 55}ms"
+            class="animate-card journal-card bg-white rounded-2xl border border-slate-200/95 p-5 flex flex-col justify-between gap-4 shadow-2xs"
+          >
+            <div class="space-y-3.5">
+              <!-- الصف العلوي: اسم المجلة + الشارات + زر الحفظ الصغير -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3
+                      onclick="openJournalDrawer(${item.id})"
+                      class="text-base sm:text-[18px] font-extrabold text-slate-900 hover:text-[#0F766E] transition-colors cursor-pointer leading-snug"
+                    >
+                      ${item.title}
+                    </h3>
+
+                    <!-- الشارة الخضراء -->
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#0F766E] border border-emerald-200/80 text-[11px] font-bold">
+                      <i data-lucide="check" class="w-3 h-3"></i>
+                      <span>${item.statusLabel}</span>
+                    </span>
+
+                    <!-- الشارة الزرقاء -->
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80 text-[11px] font-bold">
+                      ${item.typeBadge}
+                    </span>
+                  </div>
+
+                  <!-- دار النشر والبلد -->
+                  <p class="text-xs sm:text-[13px] font-semibold text-slate-600">
+                    دار النشر: <span class="text-slate-800">${item.publisher}</span>
+                  </p>
+                </div>
+
+                <!-- أيقونة حفظ سريعة -->
+                <button
+                  onclick="toggleSaveJournal(${item.id}, event)"
+                  title="${isSaved ? 'إزالة من المحفوظات' : 'حفظ المجلة'}"
+                  class="w-9 h-9 rounded-xl border ${
+                    isSaved
+                      ? "bg-teal-50 border-teal-300 text-[#0F766E]"
+                      : "bg-[#F8FAFC] border-slate-200 text-slate-500 hover:text-slate-900"
+                  } flex items-center justify-center transition-colors shrink-0"
+                >
+                  <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? "fill-[#0F766E]" : ""}"></i>
+                </button>
+              </div>
+
+              <!-- الشريط الرمادي الداخلي للبيانات الوصفية (مطابق للصورة الأولى) -->
+              <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-slate-500 font-semibold">ISSN:</span>
+                  <span class="text-slate-900">${item.issn}</span>
+                </span>
+
+                <span class="inline-flex items-center gap-1">
+                  <span>${flagIcon}</span>
+                  <span>${item.country}</span>
+                </span>
+
+                <span class="inline-flex items-center gap-1 text-[#0F766E]">
+                  <span>${item.indexingSummary}</span>
+                </span>
+
+                <span class="inline-flex items-center gap-1">
+                  <span class="text-slate-500 font-semibold">رسوم النشر:</span>
+                  <span class="text-slate-900">${item.apc}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- صف الأزرار السفلية (عرض ملف المجلة + دليل النشر + الموقع الرسمي) -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 pt-1">
+              <button
+                onclick="openJournalDrawer(${item.id})"
+                class="flex-1 h-10 px-4 rounded-xl bg-[#0F766E] hover:bg-[#115E59] active:scale-[0.99] text-white text-xs sm:text-sm font-bold transition-all shadow-2xs flex items-center justify-center gap-1.5"
+              >
+                <span>عرض ملف المجلة</span>
+              </button>
+
+              <button
+                onclick="openPublishingGuide(${item.id})"
+                class="h-10 px-3.5 rounded-xl bg-teal-50/70 hover:bg-teal-100/80 text-[#0F766E] border border-teal-200 text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                <span>دليل النشر</span>
+              </button>
+
+              <button
+                onclick="visitOfficialWebsite(${item.id})"
+                class="h-10 px-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <span>الموقع الرسمي</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-500"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // تطبيق البحث والفلاتر
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const indexingVal = document.getElementById("filterIndexing").value;
+      const specialtyVal = document.getElementById("filterSpecialty").value;
+      const countryVal = document.getElementById("filterCountry").value;
+      const accessVal = document.getElementById("filterAccess").value;
+
+      const hasFilters =
+        query !== "" ||
+        indexingVal !== "all" ||
+        specialtyVal !== "all" ||
+        countryVal !== "all" ||
+        accessVal !== "all" ||
+        quickCategory !== "all";
+
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      if (hasFilters) {
+        resetBtn.classList.remove("hidden");
+        resetBtn.classList.add("inline-flex");
+      } else {
+        resetBtn.classList.add("hidden");
+        resetBtn.classList.remove("inline-flex");
+      }
+
+      const filtered = journalsData.filter(item => {
+        if (quickCategory === "iraqi" && !item.isIraqi) return false;
+        if (quickCategory === "intl" && item.isIraqi) return false;
+        if (quickCategory === "saved" && !savedJournalIds.has(item.id)) return false;
+
+        if (query) {
+          const matchText = `${item.title} ${item.publisher} ${item.issn} ${item.specialty} ${item.country}`.toLowerCase();
+          if (!matchText.includes(query)) return false;
+        }
+
+        if (indexingVal !== "all" && !item.indexing.includes(indexingVal)) return false;
+        if (specialtyVal !== "all" && item.specialty !== specialtyVal) return false;
+        if (countryVal !== "all" && item.country !== countryVal) return false;
+        if (accessVal !== "all") {
+          if (accessVal === "مجلة محكّمة" && item.typeBadge !== "مجلة محكّمة") return false;
+          if (accessVal !== "مجلة محكّمة" && item.accessCategory !== accessVal) return false;
+        }
+
+        return true;
+      });
+
+      renderJournals(filtered);
+    }
+
+    function setQuickCategory(category) {
+      quickCategory = category;
+
+      // تحديث مظهر أزرار التبويب
+      document.querySelectorAll(".quick-tab").forEach(btn => {
+        btn.classList.remove("bg-[#0F766E]", "text-white");
+        btn.classList.add("text-slate-600");
+      });
+
+      const activeMap = {
+        all: "tabAll",
+        iraqi: "tabIraqi",
+        intl: "tabIntl",
+        saved: "tabSaved"
+      };
+      const activeBtn = document.getElementById(activeMap[category]);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-[#0F766E]", "text-white");
+        activeBtn.classList.remove("text-slate-600");
+      }
+
+      // تحديث العنوان الفرعي
+      const headingMap = {
+        all: "المجلات العلمية المعتمدة",
+        iraqi: "🇮🇶 المجلات العلمية العراقية المعتمدة",
+        intl: "المجلات العلمية الدولية المفهرسة",
+        saved: "المجلات المحفوظة في قائمتك"
+      };
+      document.getElementById("sectionHeadingTitle").textContent = headingMap[category];
+
+      applyFilters();
+    }
+
+    function filterByIraqiQuick() {
+      document.getElementById("filterCountry").value = "العراق";
+      setQuickCategory("iraqi");
+      document.getElementById("sectionHeadingTitle").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterIndexing").value = "all";
+      document.getElementById("filterSpecialty").value = "all";
+      document.getElementById("filterCountry").value = "all";
+      document.getElementById("filterAccess").value = "all";
+      setQuickCategory("all");
+    }
+
+    // حفظ / إلغاء حفظ مجلة
+    function toggleSaveJournal(id, event) {
+      if (event) event.stopPropagation();
+
+      if (savedJournalIds.has(id)) {
+        savedJournalIds.delete(id);
+        showToast("تمت إزالة المجلة من المحفوظات");
+      } else {
+        savedJournalIds.add(id);
+        showToast("تم حفظ المجلة في قائمتك بنجاح");
+      }
+
+      document.getElementById("savedCounterBadge").textContent = savedJournalIds.size;
+      document.getElementById("inlineSavedCount").textContent = savedJournalIds.size;
+
+      applyFilters();
+      if (currentDrawerJournalId === id) {
+        updateDrawerSaveButton(id);
+      }
+    }
+
+    function toggleSavedFilter() {
+      document.getElementById("profileDropdown").classList.add("hidden");
+      setQuickCategory(quickCategory === "saved" ? "all" : "saved");
+    }
+
+    // =========================================================
+    // اللوحة الجانبية لـ "ملف المجلة" (Slide-Over Drawer)
+    // =========================================================
+    function openJournalDrawer(id) {
+      const item = journalsData.find(j => j.id === id);
+      if (!item) return;
+
+      currentDrawerJournalId = id;
+
+      document.getElementById("drawerJournalTitle").textContent = item.title;
+      document.getElementById("drawerStatusBadge").innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>${item.statusLabel}</span>`;
+      document.getElementById("drawerSpecialtyBadge").textContent = item.specialty;
+      document.getElementById("drawerQuartileBadge").textContent = item.quartile;
+      document.getElementById("drawerPublisherCountry").textContent = `الناشر: ${item.publisher} • ${item.country}`;
+
+      document.getElementById("drawerIssn").textContent = item.issn;
+      document.getElementById("drawerUpdated").textContent = item.updated;
+      document.getElementById("drawerApc").textContent = item.apcFull;
+
+      document.getElementById("drawerAbout").textContent = item.about;
+      document.getElementById("drawerReviewTime").textContent = item.reviewTime;
+      document.getElementById("drawerAcceptance").textContent = item.acceptanceRate;
+      document.getElementById("drawerPeerReview").textContent = item.peerReviewType;
+      document.getElementById("drawerPlagiarism").textContent = item.plagiarismLimit;
+
+      document.getElementById("drawerIndexingList").innerHTML = item.indexingNotes.map(note => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check" class="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5"></i>
+          <span>${note}</span>
+        </li>
+      `).join("");
+
+      updateDrawerSaveButton(id);
+
+      const drawer = document.getElementById("journalDrawer");
+      drawer.classList.remove("drawer-hidden");
+      drawer.classList.add("drawer-visible");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById("journalDrawer");
+      drawer.classList.remove("drawer-visible");
+      drawer.classList.add("drawer-hidden");
+      document.body.style.overflow = "";
+      currentDrawerJournalId = null;
+    }
+
+    function handleDrawerBackdrop(e) {
+      if (e.target.id === "journalDrawer") {
+        closeDrawer();
+      }
+    }
+
+    function updateDrawerSaveButton(id) {
+      const btn = document.getElementById("drawerSaveBtn");
+      const isSaved = savedJournalIds.has(id);
+      if (isSaved) {
+        btn.className = "px-3.5 py-2.5 rounded-xl bg-teal-50 text-[#0F766E] border border-teal-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors";
+        btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 fill-[#0F766E] text-[#0F766E]"></i><span>محفوظة</span>`;
+      } else {
+        btn.className = "px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors";
+        btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 text-slate-500"></i><span>حفظ المجلة</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function toggleSaveCurrentDrawer() {
+      if (currentDrawerJournalId !== null) {
+        toggleSaveJournal(currentDrawerJournalId);
+      }
+    }
+
+    function openGuideFromDrawer() {
+      const id = currentDrawerJournalId;
+      closeDrawer();
+      if (id !== null) {
+        openPublishingGuide(id);
+      }
+    }
+
+    function shareCurrentJournal() {
+      const item = journalsData.find(j => j.id === currentDrawerJournalId);
+      const text = item ? `${item.title} (${item.issn}) - منصة المسارات البحثية` : window.location.href;
+
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      showToast("تم نسخ بطاقة المجلة للمشاركة");
+    }
+
+    function visitOfficialWebsite(id) {
+      const targetId = id || currentDrawerJournalId || currentGuideJournalId;
+      const item = journalsData.find(j => j.id === targetId);
+      showToast(`جاري فتح الموقع الرسمي لمجلة: ${item ? item.title : "المجلة العلمية"}`);
+    }
+
+    // =========================================================
+    // نافذة "دليل النشر للمجلة" (Journal Publishing Guide Modal)
+    // =========================================================
+    function openPublishingGuide(id) {
+      const item = journalsData.find(j => j.id === id);
+      if (!item) return;
+
+      currentGuideJournalId = id;
+      document.getElementById("guideModalJournalName").textContent = item.title;
+      document.getElementById("guideRefStyle").textContent = item.refStyle;
+      document.getElementById("guidePlagiarismLimit").textContent = `${item.plagiarismLimit} (Turnitin)`;
+      document.getElementById("guideStructure").textContent = "IMRAD القياسية";
+
+      document.getElementById("guideStepsContainer").innerHTML = item.guideSteps.map((step, index) => `
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-3.5 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-lg bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+            ${index + 1}
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">${step.title}</div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${step.desc}</p>
+          </div>
+        </div>
+      `).join("");
+
+      const defaultChecklist = [
+        `تنسيق المخطوطة وتوثيق المراجع وفق (${item.refStyle})`,
+        `التأكد من أن نسبة الاستلال العلمي (${item.plagiarismLimit})`,
+        "تجهيز خطاب التقديم للمحرر (Cover Letter) وتصريح تضارب المصالح",
+        `مراجعة سياسة رسوم النشر (${item.apcFull}) والموافقة الأخلاقية`
+      ];
+
+      if (!checklistState[id]) {
+        checklistState[id] = [false, false, false, false];
+      }
+
+      document.getElementById("guideChecklistItems").innerHTML = defaultChecklist.map((label, idx) => `
+        <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-teal-100 cursor-pointer hover:bg-teal-50/40 transition-colors">
+          <input
+            type="checkbox"
+            ${checklistState[id][idx] ? "checked" : ""}
+            onchange="toggleChecklistItem(${id}, ${idx}, this.checked)"
+            class="w-4 h-4 rounded accent-[#0F766E] cursor-pointer"
+          />
+          <span class="text-xs font-semibold text-slate-800">${label}</span>
+        </label>
+      `).join("");
+
+      updateChecklistProgress(id);
+
+      const modal = document.getElementById("publishingGuideModal");
+      modal.classList.remove("modal-hidden");
+      modal.classList.add("modal-visible");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function toggleChecklistItem(journalId, idx, checked) {
+      checklistState[journalId][idx] = checked;
+      updateChecklistProgress(journalId);
+    }
+
+    function updateChecklistProgress(journalId) {
+      const completed = (checklistState[journalId] || []).filter(Boolean).length;
+      document.getElementById("checklistProgressText").textContent = `${completed} / 4 مكتمل`;
+    }
+
+    function closePublishingGuide() {
+      const modal = document.getElementById("publishingGuideModal");
+      modal.classList.remove("modal-visible");
+      modal.classList.add("modal-hidden");
+      document.body.style.overflow = "";
+    }
+
+    // =========================================================
+    // نافذة "قاموس المصطلحات البحثية" (Glossary Modal)
+    // =========================================================
+    function openGlossaryModal(prefillQuery = "") {
+      const searchInput = document.getElementById("glossarySearchInput");
+      searchInput.value = prefillQuery;
+      renderGlossaryTerms();
+
+      const modal = document.getElementById("glossaryModal");
+      modal.classList.remove("modal-hidden");
+      modal.classList.add("modal-visible");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeGlossaryModal() {
+      const modal = document.getElementById("glossaryModal");
+      modal.classList.remove("modal-visible");
+      modal.classList.add("modal-hidden");
+      document.body.style.overflow = "";
+    }
+
+    function renderGlossaryTerms() {
+      const q = document.getElementById("glossarySearchInput").value.trim().toLowerCase();
+      const container = document.getElementById("glossaryTermsList");
+
+      const filtered = glossaryData.filter(item =>
+        !q ||
+        item.term.toLowerCase().includes(q) ||
+        item.ar.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500">لا يوجد مصطلح مطابق لـ "${q}"</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#0F766E] bg-teal-50 px-2.5 py-0.5 rounded-md border border-teal-200/70">${item.term}</span>
+            <span class="text-xs font-extrabold text-slate-900">${item.ar}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed pt-1">${item.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    // تفاعلات الشريط العلوي
+    function switchNavTab(btn, label) {
+      document.querySelectorAll(".nav-tab").forEach(tab => {
+        tab.classList.remove("active", "text-[#0F766E]", "border-[#0F766E]", "font-bold");
+        tab.classList.add("text-slate-600", "border-transparent", "font-semibold");
+      });
+      btn.classList.add("active", "text-[#0F766E]", "border-[#0F766E]", "font-bold");
+      btn.classList.remove("text-slate-600", "border-transparent", "font-semibold");
+
+      if (label !== "دليل النشر") {
+        showToast(`تم التبديل إلى تبويب "${label}"`);
+      }
+    }
+
+    function switchNavTabMobile(label) {
+      document.getElementById("mobileMenu").classList.add("hidden");
+      if (label !== "دليل النشر") {
+        showToast(`تم الانتقال إلى قسم "${label}"`);
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function toggleNotifications() {
+      document.getElementById("profileDropdown").classList.add("hidden");
+      document.getElementById("notifDropdown").classList.toggle("hidden");
+    }
+
+    function markNotificationsRead() {
+      document.getElementById("notifBadge").classList.add("hidden");
+      document.getElementById("notifDropdown").classList.add("hidden");
+      showToast("تم تحديد جميع الإشعارات كمقروءة");
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById("notifDropdown").classList.add("hidden");
+      document.getElementById("profileDropdown").classList.toggle("hidden");
+    }
+
+    function focusSearchInput() {
+      const input = document.getElementById("searchInput");
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    }
+
+    function resetAllAndScroll(e) {
+      e.preventDefault();
+      resetFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("notifContainer").contains(e.target)) {
+        document.getElementById("notifDropdown").classList.add("hidden");
+      }
+      if (!document.getElementById("profileContainer").contains(e.target)) {
+        document.getElementById("profileDropdown").classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closePublishingGuide();
+        closeGlossaryModal();
+      }
+    });
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = message;
+
+      toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderJournals(journalsData);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

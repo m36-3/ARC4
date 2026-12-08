@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خريطة التعلم | منصة المسارات البحثية</title>
+  <meta name="description" content="خريطة المسارات البحثية التعليمية في منصة المسارات البحثية — تسعة مستويات متدرجة لبناء كفاءة الباحث خطوة بخطوة.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="levels.css">
+</head>
+<body id="page-levels">
+
+  <!-- ===== الترويسة الموحدة ===== -->
+  <header id="main-header" class="site-header">
+    <div id="header-container" class="container">
+      <a id="logo-wrapper" class="logo-area" href="index.html" style="text-decoration:none; color:inherit;">
+        <img id="site-logo" src="logo.jpg" alt="شعار منصة المسارات البحثية">
+        <span id="logo-text">منصة المسارات البحثية</span>
+      </a>
+
+      <button id="nav-mobile-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="desktop-nav" aria-label="فتح قائمة التنقل">
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+
+      <nav id="desktop-nav" class="nav-menu" aria-label="التنقل الرئيسي">
+        <ul id="nav-list">
+          <li><a data-nav-link="index.html"  href="index.html">الرئيسية</a></li>
+          <li><a data-nav-link="levels.html" href="levels.html">المسارات البحثية</a></li>
+          <li><a data-nav-link="mgala.html"  href="mgala.html">دليل النشر</a></li>
+          <li><a data-nav-link="forsa.html"  href="forsa.html">الفرص وورش العمل</a></li>
+          <li><a data-nav-link="tools.html"  href="tools.html">الأدوات المساعدة</a></li>
+        </ul>
+      </nav>
+
+      <div id="auth-actions" class="auth-buttons">
+        <div id="auth-nav-container">
+          <a href="login.html" id="btn-login" class="btn btn-link">تسجيل الدخول</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<!-- واجهة متوافقة بالكامل مع التوجيه العربي و 9 مستويات تعليمية -->
+<main class="levels-page-container" dir="rtl">
+
+  <!-- مسار التنقل (Breadcrumb) -->
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <span class="breadcrumb-item"><a href="index.html">الرئيسية</a></span>
+    <span class="breadcrumb-separator"><i class="fas fa-chevron-left"></i></span>
+    <span class="breadcrumb-item active" aria-current="page">المستويات الدراسية</span>
+  </nav>
+
+  <!-- ترويسة الصفحة ومعلومات التقدم -->
+  <header class="page-header">
+    <div class="header-left">
+      <h1 class="page-title">خريطة التعلم</h1>
+      <p class="page-subtitle">ابدأ رحلتك الأكاديمية. تقدم عبر مستويات مدروسة ومصممة خصيصاً لبناء كفاءتك خطوة بخطوة.</p>
+    </div>
+
+    <!-- بطاقة التقدم الإجمالي التفاعلية -->
+    <div class="overall-progress-card">
+      <div class="progress-info">
+        <span class="progress-label">التقدم الإجمالي للمنهج</span>
+        <span class="progress-percentage" id="overall-percentage">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="overall-completed-meta"><strong>0 / 9</strong> مستويات مكتملة</span>
+        <span><strong>7 وحدات</strong> لكل مستوى</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط أدوات البحث والتصفية -->
+  <section class="controls-toolbar" aria-label="أدوات التصفية والترتيب">
+    <div class="search-box-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="search-input" placeholder="ابحث عن مستوى، مهارة، أو موضوع..." aria-label="بحث عن مستويات">
+      <button id="clear-search" class="clear-search-btn" type="button" aria-label="مسح البحث" style="display: none;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="filters-group">
+      <div class="select-wrapper">
+        <select id="status-filter" aria-label="تصفية حسب الحالة">
+          <option value="all">جميع الحالات</option>
+          <option value="completed">المكتملة فقط</option>
+          <option value="current">الجارية حالياً</option>
+          <option value="locked">المغلقة فقط</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+
+      <div class="select-wrapper">
+        <select id="difficulty-filter" aria-label="تصفية حسب الصعوبة">
+          <option value="all">جميع المستويات</option>
+          <option value="beginner">مبتدئ</option>
+          <option value="intermediate">متوسط</option>
+          <option value="advanced">متقدم</option>
+          <option value="expert">خبير</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+
+      <div class="select-wrapper">
+        <select id="sort-by" aria-label="ترتيب المستويات">
+          <option value="sequence">الترتيب الزمني (الافتراضي)</option>
+          <option value="difficulty-asc">الصعوبة: من الأسهل للأصعب</option>
+          <option value="difficulty-desc">الصعوبة: من الأصعب للأسهل</option>
+          <option value="xp">المكافآت: الأعلى أولاً</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- مسار الخريطة وحاوية البطاقات -->
+  <div class="roadmap-layout">
+    <div class="roadmap-connector-column" aria-hidden="true">
+      <div class="connector-line-wrapper">
+        <div class="connector-line-background"></div>
+        <div class="connector-line-progress" id="roadmap-progress-fill" style="height: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- قائمة المستويات التسعة -->
+    <section class="levels-list" id="levels-container" aria-label="المستويات المتاحة">
+
+      <!-- [1] المستوى التمهيدي: التأسيس -->
+      <article class="level-card" data-level="1" data-status="current" data-difficulty="beginner" data-xp="1200">
+        <div class="roadmap-node-marker current" aria-hidden="true">
+          <div class="pulse-ring"></div>
+          <span class="node-number">1</span>
+        </div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى التمهيدي</span>
+            <span class="status-badge badge-current"><i class="fas fa-play-circle"></i> قيد الدراسة</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">المستوى التمهيدي: التأسيس</h2>
+            <p class="level-description">إتقان بعض الأمور الأساسية والمهارات الأولية التي تعتبر مدخلاً رئيسياً للمنصة التعليمية.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>10</strong> ساعات</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-beginner"></i> <span>مبتدئ</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>1200</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="1">
+              <a href="unit1.html" class="btn btn-primary">استئناف التعلم <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </div>
+          <div class="level-expanded-details" style="display: none;">
+            <div class="details-divider"></div>
+            <h3 class="expanded-heading">الوحدات المتضمنة</h3>
+            <ul class="units-list">
+              <li><i class="fas fa-dot-circle text-primary"></i> تعلم كيفية التعلم (الوحدة الحالية)</li>
+              <li><i class="far fa-circle text-disabled"></i> المهارات الرقمية</li>
+              <li><i class="far fa-circle text-disabled"></i> فهم البيئة الأكاديمية</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- [2] المهارات السريرية والتشخيص -->
+      <article class="level-card locked-level" data-level="2" data-status="locked" data-difficulty="intermediate" data-xp="1800">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 02</span>
+            <span class="status-badge badge-locked"><i class="fas fa-lock"></i> مغلق</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">المهارات السريرية والتشخيص</h2>
+            <p class="level-description">تطوير المهارات السريرية العملية. تعلم طرق أخذ التاريخ الطبي، وخطوات الفحص البدني.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>120</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-intermediate"></i> <span>متوسط</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>1800</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="2">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-lock"></i> مغلق</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [3] الممارسة السريرية المتقدمة -->
+      <article class="level-card locked-level" data-level="3" data-status="locked" data-difficulty="advanced" data-xp="2500">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 03</span>
+            <span class="status-badge badge-locked"><i class="fas fa-lock"></i> مغلق</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">الممارسة السريرية المتقدمة</h2>
+            <p class="level-description">تعمق في الأطر الفيزيولوجية المرضية، والآليات الدوائية المعقدة المتكاملة.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>140</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-advanced"></i> <span>متقدم</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>2500</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="3">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-lock"></i> مغلق</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [4] أساسيات البحث العلمي -->
+      <article class="level-card locked-level" data-soon="true" data-level="4" data-status="locked" data-difficulty="intermediate" data-xp="1600">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 04</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">أساسيات البحث العلمي</h2>
+            <p class="level-description">التعرف على طبيعة البحث العلمي، وصياغة السؤال البحثي، وبناء الفرضيات بشكل منهجي.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>60</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-intermediate"></i> <span>متوسط</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>1600</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="4">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [5] مراجعة الأدبيات والبحث في المصادر -->
+      <article class="level-card locked-level" data-soon="true" data-level="5" data-status="locked" data-difficulty="intermediate" data-xp="1700">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 05</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">مراجعة الأدبيات والبحث في المصادر</h2>
+            <p class="level-description">مهارات البحث في قواعد البيانات الطبية، وتقييم جودة المصادر، وتنظيم المراجع.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>70</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-intermediate"></i> <span>متوسط</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>1700</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="5">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [6] تصميم الدراسات ومنهجية البحث -->
+      <article class="level-card locked-level" data-soon="true" data-level="6" data-status="locked" data-difficulty="advanced" data-xp="2000">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 06</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">تصميم الدراسات ومنهجية البحث</h2>
+            <p class="level-description">أنواع التصاميم البحثية، واختيار العينة، وأدوات جمع البيانات، وضبط المتغيرات.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>80</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-advanced"></i> <span>متقدم</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>2000</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="6">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [7] التحليل الإحصائي وتفسير النتائج -->
+      <article class="level-card locked-level" data-soon="true" data-level="7" data-status="locked" data-difficulty="advanced" data-xp="2200">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 07</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">التحليل الإحصائي وتفسير النتائج</h2>
+            <p class="level-description">أساسيات الإحصاء التطبيقي، واختيار الاختبار المناسب، وقراءة المخرجات وتفسيرها.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>90</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-advanced"></i> <span>متقدم</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>2200</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="7">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [8] كتابة الورقة العلمية -->
+      <article class="level-card locked-level" data-soon="true" data-level="8" data-status="locked" data-difficulty="advanced" data-xp="2400">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 08</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">كتابة الورقة العلمية</h2>
+            <p class="level-description">بناء أقسام الورقة البحثية، وصياغة النتائج والمناقشة، وإعداد الجداول والأشكال.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>75</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-advanced"></i> <span>متقدم</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>2400</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="8">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- [9] النشر العلمي وأخلاقيات البحث -->
+      <article class="level-card locked-level" data-soon="true" data-level="9" data-status="locked" data-difficulty="expert" data-xp="3000">
+        <div class="roadmap-node-marker locked" aria-hidden="true"><i class="fas fa-lock"></i></div>
+
+        <div class="level-card-main">
+          <div class="level-badge-row">
+            <span class="level-number-badge">المستوى 09</span>
+            <span class="status-badge badge-locked"><i class="fas fa-hourglass-half"></i> قيد الإعداد</span>
+          </div>
+
+          <div class="level-card-header">
+            <h2 class="level-title">النشر العلمي وأخلاقيات البحث</h2>
+            <p class="level-description">اختيار المجلة المناسبة، وخطوات التقديم والتحكيم، والالتزام بأخلاقيات البحث العلمي.</p>
+          </div>
+
+          <div class="level-metadata-grid">
+            <div class="meta-item"><i class="fas fa-book-open"></i> <span><strong>7</strong> وحدات</span></div>
+            <div class="meta-item"><i class="fas fa-clock"></i> <span><strong>60</strong> ساعة</span></div>
+            <div class="meta-item"><i class="fas fa-signal icon-expert"></i> <span>خبير</span></div>
+            <div class="meta-item"><i class="fas fa-trophy icon-xp"></i> <span><strong>3000</strong> نقطة</span></div>
+          </div>
+
+          <div class="level-progress-section">
+            <div class="progress-info">
+              <span class="progress-caption">تقدم المستوى</span>
+              <span class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar-container mini">
+              <div class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="level-card-actions">
+            <button class="btn btn-secondary toggle-details-btn" type="button" aria-expanded="false">
+              <span>عرض ملخص المنهج</span>
+              <i class="fas fa-chevron-down transition-icon"></i>
+            </button>
+            <div class="dynamic-action-area" data-level="9">
+              <button class="btn btn-disabled" type="button" disabled><i class="fas fa-hourglass-half"></i> قيد الإعداد</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- حالة عدم وجود نتائج عند البحث -->
+      <div id="no-results" class="empty-state" style="display: none;">
+        <div class="empty-state-icon"><i class="fas fa-search-minus"></i></div>
+        <h3 class="empty-state-title">لا توجد مستويات تطابق بحثك</h3>
+        <button id="reset-filters-btn" class="btn btn-primary" type="button">إعادة ضبط الفلاتر</button>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+  <!-- ===== التذييل الموحد ===== -->
+  <footer id="main-footer" class="site-footer">
+    <div id="footer-legal-area" class="footer-bottom">
+      <div id="footer-container" class="container legal-text-wrapper">
+        <p id="txt-copyright">جميع الحقوق محفوظة © منصة المسارات البحثية ٢٠٢٦</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="database.js"></script>
+<script src="site-nav.js"></script>
+<script src="levels.js"></script>
+</body>
+</html>

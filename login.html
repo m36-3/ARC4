@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | منصة المسارات البحثية</title>
+    <meta name="description" content="سجّل دخولك إلى منصة المسارات البحثية — بيئة رقمية متكاملة تواكب الباحث من تعلّم المنهجية حتى النشر العلمي.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-layout">
+
+    <!-- ============ اللوحة التعريفية بالمنصة ============ -->
+    <aside class="auth-brand-panel" aria-label="تعريف بالمنصة">
+        <div class="auth-brand-inner">
+
+            <a href="index.html" class="auth-brand-logo">
+                <img src="logo.jpg" alt="شعار منصة المسارات البحثية">
+                <span>منصة المسارات البحثية</span>
+            </a>
+
+            <h1 class="auth-brand-title">من التعلّم إلى البحث،<br>ومن البحث إلى الأثر</h1>
+            <p class="auth-brand-text">
+                بيئة رقمية واحدة تجمع ما كان متفرقاً: مسار تعليمي متدرج، وأدوات بحثية مصنّفة،
+                ودليل للنشر العلمي، وفرص أكاديمية — مصمّمة لطلبة كليات الطب والباحثين الناشئين.
+            </p>
+
+            <!-- الركائز الأربع -->
+            <ul class="auth-pillars">
+                <li>
+                    <span class="auth-pillar-icon"><i class="fas fa-route"></i></span>
+                    <div>
+                        <strong>المسارات البحثية</strong>
+                        <small>خريطة تعلّم متدرجة عبر مستويات ووحدات ونقاط إنجاز</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="auth-pillar-icon"><i class="fas fa-toolbox"></i></span>
+                    <div>
+                        <strong>أدوات الباحث</strong>
+                        <small>دليل مصنّف لإدارة المراجع والكتابة العلمية والتحليل الإحصائي</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="auth-pillar-icon"><i class="fas fa-book-open"></i></span>
+                    <div>
+                        <strong>دليل النشر العلمي</strong>
+                        <small>دليل المجلات المعتمدة ومعايير اختيار المجلة المناسبة</small>
+                    </div>
+                </li>
+                <li>
+                    <span class="auth-pillar-icon"><i class="fas fa-calendar-days"></i></span>
+                    <div>
+                        <strong>الفرص وورش العمل</strong>
+                        <small>فرص بحثية وتدريبية وفعاليات أكاديمية محدّثة</small>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- أرقام المنصة -->
+            <div class="auth-stats">
+                <div><strong>12</strong><span>مسار بحثي</span></div>
+                <div><strong>25</strong><span>باحثاً مسجلاً</span></div>
+                <div><strong>5</strong><span>أبحاث منشورة</span></div>
+            </div>
+
+            <p class="auth-brand-footnote">
+                <i class="fas fa-shield-halved"></i>
+                بياناتك تُحفظ محلياً في متصفحك على هذا الجهاز فقط، ولا تُرسل إلى أي خادم خارجي.
+            </p>
+
+        </div>
+    </aside>
+
+    <!-- ============ لوحة تسجيل الدخول ============ -->
+    <main class="auth-form-panel">
+        <div class="auth-panel-card">
+
+            <header class="auth-card-header">
+                <h2>تسجيل الدخول</h2>
+                <p>أدخل بياناتك للمتابعة إلى حسابك على المنصة</p>
+            </header>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="login-email">البريد الإلكتروني الأكاديمي</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="name@example.com"
+                           autocomplete="username" dir="ltr">
+                    <div class="error-message" id="email-error" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••"
+                           autocomplete="current-password" dir="ltr">
+                    <div class="error-message" id="password-error" role="alert"></div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me" style="font-size: 0.9rem; color: #555; cursor: pointer;">تذكرني على هذا الجهاز</label>
+                </div>
+
+                <!-- زر صريح من نوع button لمنع سلوك الإرسال الافتراضي -->
+                <button type="button" class="btn-submit" id="btn-login-submit">الدخول إلى المنصة</button>
+            </form>
+
+            <!-- ============ حسابات تجريبية ============ -->
+            <section class="demo-accounts" aria-label="حسابات تجريبية">
+                <div class="demo-accounts-head">
+                    <span class="demo-divider-text">أو جرّب المنصة بحساب جاهز</span>
+                </div>
+                <div class="demo-accounts-grid">
+                    <button type="button" class="demo-account-btn" data-email="student@arc.iq" data-password="Student@123">
+                        <i class="fas fa-user-graduate"></i>
+                        <span class="demo-role">طالب</span>
+                        <small>زينب عبد الكريم</small>
+                    </button>
+                    <button type="button" class="demo-account-btn" data-email="researcher@arc.iq" data-password="Research@123">
+                        <i class="fas fa-flask-vial"></i>
+                        <span class="demo-role">باحث</span>
+                        <small>حسين الجبوري</small>
+                    </button>
+                    <button type="button" class="demo-account-btn" data-email="doctor@arc.iq" data-password="Doctor@1234">
+                        <i class="fas fa-user-doctor"></i>
+                        <span class="demo-role">تدريسي</span>
+                        <small>د. سارة الموسوي</small>
+                    </button>
+                </div>
+                <p class="demo-hint">الضغط على أي بطاقة يملأ بيانات الدخول تلقائياً، ثم اضغط «الدخول إلى المنصة».</p>
+            </section>
+
+            <div class="form-footer">
+                <p>ليس لديك حساب باحث بعد؟ <a href="register.html" class="auth-link-strong">أنشئ حسابك الآن</a></p>
+                <p style="margin-top: 10px;"><a href="index.html" class="auth-link-muted">← العودة للرئيسية</a></p>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- استدعاء الملفات البرمجية بالترتيب الصحيح -->
+<script src="database.js"></script>
+<script src="login.js"></script>
+<script>
+    // تعبئة بيانات الحسابات التجريبية بنقرة واحدة
+    document.querySelectorAll('.demo-account-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var email = document.getElementById('login-email');
+            var pass = document.getElementById('login-password');
+            if (email) email.value = btn.dataset.email;
+            if (pass) pass.value = btn.dataset.password;
+
+            document.querySelectorAll('.demo-account-btn').forEach(function (b) {
+                b.classList.remove('is-selected');
+            });
+            btn.classList.add('is-selected');
+
+            ['email-error', 'password-error'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+
+            var submit = document.getElementById('btn-login-submit');
+            if (submit) submit.focus();
+        });
+    });
+</script>
+</body>
+</html>

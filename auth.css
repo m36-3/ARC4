@@ -1,0 +1,465 @@
+/* =============================================================
+   auth.css — تنسيق صفحات الهوية (تسجيل الدخول / إنشاء الحساب)
+   لوحة تعريفية بالمنصة + لوحة النموذج، بتصميم متجاوب واتجاه RTL
+   ============================================================= */
+
+:root {
+    --auth-navy: #0F2C59;
+    --auth-navy-deep: #0A1F42;
+    --auth-teal: #0F766E;
+    --auth-teal-soft: #14B8A6;
+    --auth-ink: #0F172A;
+    --auth-muted: #64748B;
+    --auth-border: #E2E8F0;
+    --auth-surface: #FFFFFF;
+    --auth-bg: #F1F5F9;
+}
+
+body.auth-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', 'Segoe UI', sans-serif;
+    background-color: var(--auth-bg);
+    color: var(--auth-ink);
+    direction: rtl;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height: 100vh;
+}
+
+/* ---------------- اللوحة التعريفية ---------------- */
+.auth-brand-panel {
+    background: linear-gradient(160deg, var(--auth-navy) 0%, var(--auth-navy-deep) 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* زخرفة هندسية خفيفة */
+.auth-brand-panel::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(20, 184, 166, 0.10);
+    transform: rotate(45deg);
+    bottom: -190px;
+    left: -150px;
+    border-radius: 60px;
+    pointer-events: none;
+}
+
+.auth-brand-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+}
+
+.auth-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #FFFFFF;
+    margin-bottom: 32px;
+}
+
+.auth-brand-logo img {
+    height: 46px;
+    width: auto;
+    border-radius: 10px;
+    background: #FFFFFF;
+    padding: 3px;
+}
+
+.auth-brand-logo span {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.auth-brand-title {
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0 0 16px;
+}
+
+.auth-brand-text {
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #C7D6E6;
+    margin: 0 0 30px;
+}
+
+/* ---------------- الركائز ---------------- */
+.auth-pillars {
+    list-style: none;
+    margin: 0 0 30px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.auth-pillars li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.auth-pillar-icon {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--auth-teal-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.auth-pillars strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.auth-pillars small {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #A9BED4;
+}
+
+/* ---------------- الأرقام ---------------- */
+.auth-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 18px;
+}
+
+.auth-stats div {
+    text-align: center;
+}
+
+.auth-stats strong {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--auth-teal-soft);
+    font-family: 'Poppins', sans-serif;
+}
+
+.auth-stats span {
+    display: block;
+    font-size: 0.78rem;
+    color: #A9BED4;
+    margin-top: 2px;
+}
+
+.auth-brand-footnote {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #9FB3C8;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.auth-brand-footnote i {
+    color: var(--auth-teal-soft);
+    margin-top: 3px;
+}
+
+/* ---------------- لوحة النموذج ---------------- */
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 32px;
+    overflow-y: auto;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--auth-surface);
+    border-radius: 18px;
+    padding: 34px 32px;
+    box-shadow: 0 10px 40px rgba(15, 44, 89, 0.08);
+    margin: 0 !important;
+}
+
+.auth-card-header {
+    margin-bottom: 24px;
+}
+
+.auth-card-header h2 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--auth-ink);
+}
+
+.auth-card-header p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--auth-muted);
+}
+
+/* ---------------- الحسابات التجريبية ---------------- */
+.demo-accounts {
+    margin-top: 26px;
+}
+
+.demo-accounts-head {
+    position: relative;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.demo-accounts-head::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--auth-border);
+}
+
+.demo-divider-text {
+    position: relative;
+    background: var(--auth-surface);
+    padding: 0 12px;
+    font-size: 0.82rem;
+    color: var(--auth-muted);
+}
+
+.demo-accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.demo-account-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 8px;
+    background: #F8FAFC;
+    border: 1.5px solid var(--auth-border);
+    border-radius: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.demo-account-btn:hover {
+    border-color: var(--auth-teal);
+    background: #F0FDFA;
+    transform: translateY(-2px);
+}
+
+.demo-account-btn.is-selected {
+    border-color: var(--auth-teal);
+    background: #CCFBF1;
+}
+
+.demo-account-btn i {
+    font-size: 1.15rem;
+    color: var(--auth-teal);
+}
+
+.demo-role {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--auth-ink);
+}
+
+.demo-account-btn small {
+    font-size: 0.7rem;
+    color: var(--auth-muted);
+    line-height: 1.4;
+}
+
+.demo-hint {
+    margin: 12px 0 0;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: var(--auth-muted);
+    text-align: center;
+}
+
+/* ---------------- روابط ---------------- */
+.auth-link-strong {
+    color: var(--auth-navy);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-link-strong:hover { text-decoration: underline; }
+
+.auth-link-muted {
+    color: var(--auth-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.auth-link-muted:hover { color: var(--auth-navy); }
+
+.form-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--auth-muted);
+}
+
+.form-footer p { margin: 0; }
+
+/* ---------------- الشاشات المتوسطة والصغيرة ---------------- */
+@media (max-width: 980px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand-panel {
+        padding: 36px 24px;
+    }
+
+    .auth-brand-title {
+        font-size: 1.5rem;
+    }
+
+    /* في الموبايل: النموذج أولاً ثم التعريف بالمنصة */
+    .auth-form-panel { order: 1; padding: 28px 18px; }
+    .auth-brand-panel { order: 2; }
+
+    .auth-pillars { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+    .auth-card { padding: 26px 20px; }
+    .auth-pillars { grid-template-columns: 1fr; }
+    .demo-accounts-grid { grid-template-columns: 1fr; }
+    .demo-account-btn { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: right; }
+    .auth-stats strong { font-size: 1.35rem; }
+}
+
+/* =============================================================
+   عناصر النموذج — كانت معرّفة سابقاً داخل وسم <style> في الصفحة
+   ونُقلت هنا لتكون قابلة لإعادة الاستخدام في صفحات الهوية كلها
+   ============================================================= */
+.auth-panel-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--auth-surface);
+    border-radius: 18px;
+    padding: 34px 32px;
+    box-shadow: 0 10px 40px rgba(15, 44, 89, 0.08);
+}
+
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--auth-ink);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--auth-border);
+    border-radius: 11px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    color: var(--auth-ink);
+    background: #FFFFFF;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control::placeholder {
+    color: #94A3B8;
+}
+
+.form-control:focus {
+    border-color: var(--auth-teal);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.form-control.is-invalid {
+    border-color: #DC2626;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--auth-teal);
+    cursor: pointer;
+}
+
+.error-message {
+    color: #DC2626;
+    font-size: 0.82rem;
+    margin-top: 6px;
+    display: none;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--auth-navy);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #143A73;
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
