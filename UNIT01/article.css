@@ -1,0 +1,781 @@
+/* ==========================================================================
+   نظام متغيرات الهوية البصرية الأكاديمية (Academic Design System)
+   ========================================================================== */
+:root {
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-secondary: #7C3AED;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-disabled: #CBD5E1;
+
+  /* خطوط مخصصة لراحة العين (Tajawal للعربية، Poppins للأرقام والإنجليزية) */
+  --font-reading: 'Tajawal', sans-serif;
+  --font-sans: 'Tajawal', 'Poppins', sans-serif;
+
+  --border-radius-card: 24px;
+  --border-radius-btn: 16px;
+  --border-radius-input: 16px;
+  --border-radius-sm: 12px;
+  --border-radius-badge: 999px;
+
+  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 8px -1px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 12px 30px -4px rgba(37, 99, 235, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   تحويل وتفعيل الوضع الداكن الدافئ (Warm Dark Mode) للقراءة المريحة
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-border: #334155;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-disabled: #475569;
+}
+
+/* ==========================================================================
+   توزيع الفضاءات ومسار التنقل
+   ========================================================================== */
+.article-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px 64px 32px;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* شريط القراءة التفاعلي اللاصق في الأعلى */
+.reading-progress-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-border);
+  z-index: 1000;
+}
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  width: 0%;
+  transition: width 0.1s ease-out;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.breadcrumb-item a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.breadcrumb-item a:hover {
+  color: var(--color-primary);
+}
+.breadcrumb-separator {
+  color: var(--color-disabled);
+  font-size: 10px;
+}
+.breadcrumb-separator i {
+  transform: rotate(180deg); /* تدوير السهم للعربية */
+}
+.breadcrumb-item.active {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   ترويسة المقال (Hero area)
+   ========================================================================== */
+.article-hero {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 36px;
+  margin-bottom: 40px;
+}
+.article-category-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.category-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.08);
+  padding: 6px 14px;
+  border-radius: var(--border-radius-sm);
+}
+
+.article-actions-group {
+  display: flex;
+  gap: 8px;
+}
+.action-icon-btn {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.action-icon-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+.action-icon-btn.bookmarked {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+.article-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px 0;
+  color: var(--color-text-primary);
+}
+.article-subtitle {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin: 0 0 32px 0;
+}
+
+/* بيانات كاتب المنهج */
+.article-metadata-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.author-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+}
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+.author-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+.author-institution {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.article-stats-grid {
+  display: flex;
+  gap: 16px;
+}
+.stat-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  padding: 6px 14px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   فضاء العمل ثنائي الأعمدة (RTL Workspace)
+   ========================================================================== */
+.article-workspace-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* التنسيق الجانبي للفهرس المتجاوب والمتحرك */
+.toc-sidebar {
+  position: sticky;
+  top: 60px;
+  z-index: 40;
+}
+.toc-sticky-wrapper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.toc-title {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin: 0 0 16px 0;
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.toc-link {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  padding-right: 12px;
+  border-right: 2px solid transparent;
+  padding-left: 0;
+  border-left: none;
+}
+.toc-link:hover {
+  color: var(--color-primary);
+}
+.toc-link.active {
+  color: var(--color-primary);
+  border-right-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   متن المقال والخطوط المريحة للقراءة (Typography)
+   ========================================================================== */
+.article-body-wrapper {
+  font-family: var(--font-reading);
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--color-text-primary);
+}
+.article-body-wrapper p {
+  margin: 0 0 24px 0;
+}
+.paragraph-lead {
+  font-size: 20px;
+  line-height: 1.8;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* ترويسة الفقرات والأقسام مع ميزة النسخ السريع */
+.heading-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 16px 0;
+}
+.section-heading {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+.btn-copy-heading {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: var(--transition-smooth);
+  padding: 4px;
+}
+.heading-wrapper:hover .btn-copy-heading {
+  opacity: 1;
+}
+.btn-copy-heading:hover {
+  color: var(--color-primary);
+}
+
+.article-bullet-list {
+  margin: 0 0 24px 0;
+  padding-right: 24px;
+  padding-left: 0;
+}
+.article-bullet-list li {
+  margin-bottom: 8px;
+}
+
+/* صياغة المعادلات الرياضية والأكاديمية */
+.formula-block {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  padding: 24px;
+  margin-bottom: 24px;
+  text-align: center;
+  direction: ltr; /* اتجاه دائم من اليسار لليمين للمعادلات */
+}
+.formula-expression {
+  font-size: 18px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+.formula-caption {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  direction: rtl; /* تعليق المعادلة باللغة العربية */
+}
+
+/* بطاقات التنبيه والتنويه (Info vs Warning Callouts) */
+.callout-box {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 24px;
+  border-right: 4px solid transparent;
+  border-left: none;
+}
+.callout-icon {
+  font-size: 22px;
+  margin-top: 2px;
+}
+.callout-content h4 {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.callout-content p {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.info-box {
+  background-color: rgba(37, 99, 235, 0.04);
+  border-right-color: var(--color-primary);
+}
+.info-box .callout-icon { color: var(--color-primary); }
+.info-box h4 { color: var(--color-primary); }
+
+.warning-box {
+  background-color: rgba(239, 68, 68, 0.04);
+  border-right-color: var(--color-danger);
+}
+.warning-box .callout-icon { color: var(--color-danger); }
+.warning-box h4 { color: var(--color-danger); }
+
+/* الجداول العلمية الأنيقة */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 24px;
+}
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  text-align: right;
+}
+.clinical-table th {
+  background-color: var(--color-bg);
+  padding: 14px 16px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+.clinical-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.clinical-table tr:last-child td {
+  border-bottom: none;
+}
+.text-positive { color: var(--color-success); font-weight: 700; }
+.text-negative { color: var(--color-danger); font-weight: 700; }
+
+/* بطاقات التشخيص وفترات النبض القلبي */
+.clinical-note-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 24px;
+}
+.note-pill {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  background-color: rgba(124, 58, 237, 0.08);
+  padding: 6px 12px;
+  border-radius: var(--border-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.intervals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.interval-subcard {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  padding: 16px;
+}
+.interval-subcard h5 {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0 0 6px 0;
+  font-weight: 700;
+}
+.duration-val {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 8px;
+}
+.interval-subcard p {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* الرسوم والأشكال الطبية القابلة للتكبير */
+.article-image-wrapper {
+  margin: 32px 0;
+  text-align: center;
+}
+.zoomable-image {
+  width: 100%;
+  border-radius: var(--border-radius-card);
+  cursor: zoom-in;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-soft);
+}
+.zoomable-image.zoomed {
+  transform: scale(1.05);
+  cursor: zoom-out;
+}
+figcaption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* قائمة المراجع الأكاديمية */
+.references-section {
+  border-top: 1px solid var(--color-border);
+  padding-top: 32px;
+  margin-top: 40px;
+}
+.references-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+.references-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.references-list li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* نبذة عن الطبيب الكاتب */
+.article-author-bio-footer {
+  display: flex;
+  gap: 24px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-card);
+  padding: 32px;
+  margin: 48px 0;
+}
+.bio-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.bio-details h4 {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.bio-details p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   بوابة حث الطالب وإطلاق التقييم
+   ========================================================================== */
+.understanding-check-panel {
+  display: flex;
+  gap: 24px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-card);
+  padding: 32px;
+  box-shadow: var(--shadow-hover);
+  margin-top: 48px;
+}
+.check-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-color: rgba(37, 99, 235, 0.08);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.check-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.check-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0 0 20px 0;
+}
+.check-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* الأزرار القياسية للمنصة */
+.btn {
+  font-family: var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--border-radius-btn);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+.btn-secondary {
+  background-color: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+.btn-secondary:hover {
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+/* ==========================================================================
+   إشعارات Toasts التنبيهية
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  left: 32px; /* تمركز يساري لعدم حجب عناصر القراءة باليمين */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+.toast-badge {
+  background-color: #1E293B;
+  color: #FFFFFF;
+  border-radius: var(--border-radius-sm);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
+  animation: slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+             fadeOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) 3s forwards;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+/* ==========================================================================
+   الاستجابة لجميع مقاسات الشاشات (Responsive)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .article-workspace-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .toc-sidebar {
+    display: none; /* إخفاء الفهرس الجانبي في الشاشات الصغيرة لتسهيل القراءة */
+  }
+}
+
+@media (max-width: 768px) {
+  .article-page-container {
+    padding: 16px;
+  }
+  .article-title {
+    font-size: 26px;
+  }
+  .article-subtitle {
+    font-size: 15px;
+  }
+  .article-metadata-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .intervals-grid {
+    grid-template-columns: 1fr;
+  }
+  .article-author-bio-footer {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .understanding-check-panel {
+    flex-direction: column;
+    padding: 24px;
+  }
+  .check-actions {
+    flex-direction: column;
+  }
+  .check-actions .btn {
+    width: 100%;
+  }
+}
+/* ==========================================================================
+   تفعيل الوضع الليلي فعلياً على مستوى الصفحة
+   (كانت متغيرات [data-theme="dark"] معرّفة لكن لا شيء يطبّقها على body،
+    ولا يوجد أي كود JavaScript يضبط السمة أصلاً — الزر كان ميتاً تماماً)
+   ========================================================================== */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* عناصر تحتاج ضبطاً إضافياً في الوضع الليلي */
+html[data-theme="dark"] .article-body,
+html[data-theme="dark"] .article-title,
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3 {
+  color: var(--color-text-primary);
+}
+
+html[data-theme="dark"] img:not([src*=".svg"]) {
+  filter: brightness(0.9);
+}
+
+/* الحالة النشطة لزر الحفظ (كان لا يوجد أي أثر بصري للضغط) */
+.action-icon-btn.is-active {
+  color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+html[data-theme="dark"] .action-icon-btn.is-active {
+  background-color: rgba(96, 165, 250, 0.18);
+}
+
+/* إشعار صغير للتأكيد البصري */
+.article-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background-color: var(--color-text-primary);
+  color: var(--color-bg);
+  padding: 10px 20px;
+  border-radius: var(--border-radius-badge);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+}
+
+.article-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
